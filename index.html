@@ -531,6 +531,23 @@ function arena(){
   mark(0,side*9.7,12,.065);
  }
  const circle=new THREE.Mesh(new THREE.RingGeometry(3.0,3.08,64),new THREE.MeshBasicMaterial({color:0xe6f5ff,side:THREE.DoubleSide}));circle.rotation.x=-Math.PI/2;circle.position.y=.05;scene.add(circle);
+ // Centre spot, kickoff lanes and Rocket-League-inspired boost pads.
+ const spotMat=new THREE.MeshBasicMaterial({color:0xeafaff});
+ const centreSpot=new THREE.Mesh(new THREE.CircleGeometry(.16,24),spotMat);centreSpot.rotation.x=-Math.PI/2;centreSpot.position.y=.055;scene.add(centreSpot);
+ for(const side of [-1,1]){
+  const penaltySpot=new THREE.Mesh(new THREE.CircleGeometry(.13,20),spotMat);penaltySpot.rotation.x=-Math.PI/2;penaltySpot.position.set(0,.056,side*12.8);scene.add(penaltySpot);
+ }
+ const padGlow=stadiumType==="ember"?0xff9a50:0x55eaff;
+ for(const [x,z,big] of [[-18,-11,false],[18,-11,false],[-18,11,false],[18,11,false],[-10,0,false],[10,0,false],[0,-14,true],[0,14,true]]){
+  const pad=new THREE.Group();
+  const base=new THREE.Mesh(new THREE.CylinderGeometry(big?.72:.42,big?.72:.42,.12,24),new THREE.MeshStandardMaterial({color:0x172b43,metalness:.65,roughness:.28}));
+  base.position.y=.12;pad.add(base);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(big?.53:.31,.055,8,28),new THREE.MeshBasicMaterial({color:padGlow}));
+  ring.rotation.x=Math.PI/2;ring.position.y=.22;pad.add(ring);
+  const corePad=new THREE.Mesh(new THREE.CylinderGeometry(big?.19:.12,big?.19:.12,.06,16),new THREE.MeshBasicMaterial({color:0xe9fbff}));
+  corePad.position.y=.22;pad.add(corePad);pad.position.set(x,0,z);scene.add(pad);
+ }
+
  goal(-1);goal(1);
  stadiumDecor();
 }
