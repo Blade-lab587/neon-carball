@@ -1017,7 +1017,7 @@ async function persistTournamentResult(homeScore,awayScore,shootoutWinnerId=null
    if(!advancedMatch||advancedMatch[field]!==winnerId)throw new Error("Le vainqueur n’a pas pu être inscrit dans le prochain match. Vérifie les règles RLS de nc_tournament_matches.");
   }
   const remaining=allMatches.some(m=>m.id!==match.id&&m.status==="scheduled");
-  if(!remaining){saveHallTournamentWin(tournamentId,document.querySelector("#blueTeamName").value);const {error:doneError}=await supabase.from("nc_tournaments").update({status:"completed",updated_at:new Date().toISOString()}).eq("id",tournamentId);if(doneError)throw doneError;status.textContent="Score enregistré : "+homeScore+"–"+awayScore+". TOURNOI TERMINÉ !";}
+  if(!remaining){saveHallTournamentWin(tournamentId,winnerId===match.home_team_id?document.querySelector("#blueTeamName").value:document.querySelector("#orangeTeamName").value);const {error:doneError}=await supabase.from("nc_tournaments").update({status:"completed",updated_at:new Date().toISOString()}).eq("id",tournamentId);if(doneError)throw doneError;status.textContent="Score enregistré : "+homeScore+"–"+awayScore+". TOURNOI TERMINÉ !";}
   else {const {error:progressError}=await supabase.from("nc_tournaments").update({status:"in_progress",updated_at:new Date().toISOString()}).eq("id",tournamentId);if(progressError)throw progressError;status.textContent="Score enregistré : "+homeScore+"–"+awayScore+". Vainqueur qualifié automatiquement pour le prochain tour.";}
   await refreshSavedTournaments();
   await displaySavedTournamentBracket();
