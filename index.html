@@ -37,6 +37,18 @@ button{margin-top:22px;background:#2874ff;border:0;font-weight:800;cursor:pointe
 button:hover{background:#4387ff}
 #carInfo{margin-top:15px;padding:12px;border-radius:10px;background:#0e172b;color:#a9bce8;font-size:13px}
 #flash{position:fixed;z-index:10;left:50%;top:43%;transform:translate(-50%,-50%);font-size:58px;font-weight:900;display:none;text-align:center}#pauseBtn{position:fixed;z-index:12;top:18px;right:18px;width:auto;margin:0;padding:9px 14px;border:1px solid #7188ba;background:#101b32;color:#fff;font-size:14px}#pauseMenu{position:fixed;z-index:30;inset:0;display:none;align-items:center;justify-content:center;background:#030714cc;backdrop-filter:blur(5px)}#pauseMenu .pause-panel{width:min(360px,88vw);padding:26px;border:1px solid #5876b2;border-radius:20px;background:#0b1428;text-align:center;box-shadow:0 20px 70px #000b}#pauseMenu h2{margin:0 0 8px;font-size:30px}#pauseMenu p{color:#aabce3;margin:0 0 12px}#pauseMenu button{margin-top:10px}#pauseMenu #menuBtn{background:#202c45;border:1px solid #52648a}
+
+#hallPanel{display:none;position:fixed;z-index:80;inset:0;background:rgba(3,7,18,.96);overflow:auto;padding:22px 12px}
+#hallPanel .hall-card{width:min(680px,96vw);margin:20px auto;padding:22px;border:1px solid #4d6596;border-radius:20px;background:#0b1428;box-shadow:0 20px 70px #000b}
+#hallPanel h2{margin:0 0 14px;color:#8bd4ff}
+.hall-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.hall-stat{padding:12px 8px;border:1px solid #30466e;border-radius:10px;background:#101d34;text-align:center}
+.hall-stat strong{display:block;font-size:24px;color:#8bd4ff}.hall-stat small{color:#aabce3}
+.hall-match{padding:10px;margin:8px 0;border:1px solid #30466e;border-radius:10px;background:#101d34}
+.hall-match strong{display:block;margin-bottom:4px}.hall-match small{color:#aabce3}
+#hallPanel button{margin-top:12px}
+@media(max-width:420px){.hall-stats{grid-template-columns:1fr 1fr}.hall-stat:last-child{grid-column:span 2}}
+
 </style>
 </head>
 <body>
@@ -84,12 +96,15 @@ button:hover{background:#4387ff}
 </div>
 <div id="teamBox" style="margin-top:12px;padding:12px;border:1px solid #334b78;border-radius:12px;background:#0a1325"><strong>ÉQUIPES PERSONNALISÉES</strong><label for="blueTeamName">Équipe bleue</label><input id="blueTeamName" maxlength="22" value="NEON BLUE" style="width:100%;padding:10px;background:#111b31;color:#fff"><label for="orangeTeamName">Équipe orange</label><input id="orangeTeamName" maxlength="22" value="TURBO ORANGE" style="width:100%;padding:10px;background:#111b31;color:#fff"><div style="display:flex;gap:8px"><label style="flex:1">Couleur bleue<input id="blueTeamColor" type="color" value="#168cff" style="display:block;width:100%;height:36px"></label><label style="flex:1">Couleur orange<input id="orangeTeamColor" type="color" value="#ff6d20" style="display:block;width:100%;height:36px"></label></div><button id="saveTeamsBtn" type="button" style="margin-top:8px;padding:10px;font-size:13px;background:#176b62">SAUVEGARDER MES ÉQUIPES</button><div id="savedTeamsStatus" role="status" style="font-size:12px;color:#b8c8ef;margin-top:6px">Connecte-toi pour sauvegarder tes équipes.</div><small style="color:#91a8db">Noms et couleurs appliqués au match local.</small></div>
 <div id="tournamentBox" style="margin-top:12px;padding:12px;border:1px solid #334b78;border-radius:12px;background:#0a1325"><strong>MODE TOURNOI</strong><label for="tournamentSize">Format</label><select id="tournamentSize"><option value="4">4 équipes · demi-finales</option><option value="8">8 équipes · quarts de finale</option></select><label for="tournamentNames">Noms des équipes (une par ligne)</label><textarea id="tournamentNames" rows="4" style="width:100%;resize:vertical;padding:10px;background:#111b31;color:#fff" placeholder="NEON BLUE&#10;TURBO ORANGE&#10;ASTRAL FC&#10;NOVA UNITED"></textarea><button id="makeTournament" type="button" style="margin-top:8px;padding:10px">GÉNÉRER LE TABLEAU</button><button id="saveTournamentBtn" type="button" style="margin-top:8px;padding:10px;background:#176b62">SAUVEGARDER LE TOURNOI</button><label for="savedTournamentSelect">Tournoi sauvegardé</label><select id="savedTournamentSelect" style="width:100%;padding:10px;background:#111b31;color:#fff"><option value="">Choisis un tournoi</option></select><button id="loadNextTournamentMatch" type="button" style="margin-top:8px;padding:10px;background:#24558a">CHARGER LE PROCHAIN MATCH</button><button id="showTournamentBracket" type="button" style="margin-top:8px;padding:10px;background:#34466b">AFFICHER LE TABLEAU</button><div id="tournamentStatus" role="status" style="font-size:12px;color:#b8c8ef;margin-top:8px">Prépare un tableau de tournoi local.</div><div id="tournamentBracket" style="font-size:12px;line-height:1.6;margin-top:8px;white-space:pre-wrap;color:#d5e2ff"></div></div>
-<div id="onlineBox" style="margin-top:12px;padding:12px;border:1px solid #334b78;border-radius:12px;background:#0a1325"><strong>MULTIJOUEUR EN LIGNE · SALON</strong><div style="font-size:11px;color:#91a8db;margin:6px 0">Crée ou rejoins un salon et vois les joueurs connectés. Les déplacements de voitures et de balle ne sont pas encore synchronisés en match.</div><label for="roomCode">Code du salon</label><input id="roomCode" maxlength="12" placeholder="Ex. NEON7" style="width:100%;padding:10px;background:#111b31;color:#fff"><div style="display:flex;gap:8px;margin-top:8px"><button id="createRoom" type="button" style="margin:0;padding:10px;font-size:13px">CRÉER</button><button id="joinRoom" type="button" style="margin:0;padding:10px;font-size:13px;background:#202c45">REJOINDRE</button><button id="leaveRoom" type="button" style="margin:0;padding:10px;font-size:13px;background:#202c45">QUITTER</button></div><div id="roomStatus" role="status" aria-live="polite" style="font-size:12px;color:#b8c8ef;margin-top:8px">Connecte-toi pour utiliser les salons.</div><div id="roomPlayers" style="font-size:12px;color:#d5e2ff;margin-top:6px"></div></div><button id="start">JOUER</button>
+<div id="onlineBox" style="margin-top:12px;padding:12px;border:1px solid #334b78;border-radius:12px;background:#0a1325"><strong>MULTIJOUEUR EN LIGNE · SALON</strong><div style="font-size:11px;color:#91a8db;margin:6px 0">Crée ou rejoins un salon et vois les joueurs connectés. Les déplacements de voitures et de balle ne sont pas encore synchronisés en match.</div><label for="roomCode">Code du salon</label><input id="roomCode" maxlength="12" placeholder="Ex. NEON7" style="width:100%;padding:10px;background:#111b31;color:#fff"><div style="display:flex;gap:8px;margin-top:8px"><button id="createRoom" type="button" style="margin:0;padding:10px;font-size:13px">CRÉER</button><button id="joinRoom" type="button" style="margin:0;padding:10px;font-size:13px;background:#202c45">REJOINDRE</button><button id="leaveRoom" type="button" style="margin:0;padding:10px;font-size:13px;background:#202c45">QUITTER</button></div><div id="roomStatus" role="status" aria-live="polite" style="font-size:12px;color:#b8c8ef;margin-top:8px">Connecte-toi pour utiliser les salons.</div><div id="roomPlayers" style="font-size:12px;color:#d5e2ff;margin-top:6px"></div></div><button id="showHall" type="button" style="margin-top:10px;background:#34466b">🏆 PALMARÈS & HISTORIQUE</button><button id="start">JOUER</button>
 </div></div>
 <div id="score" class="ui" style="display:none"><span id="b">0</span> — <span id="o">0</span><div id="timer">5:00</div></div><button id="pauseBtn" style="display:none" aria-label="Mettre le match en pause">Ⅱ PAUSE</button><div id="pauseMenu"><div class="pause-panel"><h2>PAUSE</h2><p>Le match est suspendu.</p><button id="resumeBtn">REPRENDRE</button><button id="menuBtn">RETOUR AU MENU</button></div></div>
 <div id="boost" class="ui"><div id="fill"></div></div>
 <div id="help" class="ui">ZQSD / WASD : conduire · ESPACE : boost · SHIFT : saut/double saut · C : caméra ballon · R : reset</div><div id="mobileControls"><div id="touchDrive" class="touch-cluster"><button class="touch-btn" data-key="a">◀</button><div style="display:flex;flex-direction:column;gap:8px"><button class="touch-btn" data-key="w">▲</button><button class="touch-btn" data-key="s">▼</button></div><button class="touch-btn" data-key="d">▶</button></div><div id="touchActions" class="touch-cluster"><button class="touch-btn action" data-action="boost">BOOST</button><button class="touch-btn action" data-action="jump">SAUT</button><button class="touch-btn action" data-action="camera">CAM</button><button class="touch-btn action" data-action="pause">PAUSE</button><button class="touch-btn action" data-action="reset">RESET</button></div></div><div id="landscapeNotice"><div class="inner"><div class="rotate">📱 ↻</div>Tourne ton téléphone en mode paysage pour jouer à NEON CARBALL.</div></div>
 <div id="shootoutPanel" style="display:none;position:fixed;z-index:60;inset:0;background:rgba(3,7,18,.94);align-items:center;justify-content:center;padding:18px"><div style="width:min(440px,100%);background:#101d34;border:1px solid #4776b8;border-radius:16px;padding:22px;text-align:center;box-shadow:0 15px 50px #000a"><h2 style="margin:0 0 8px;color:#8bd4ff">SÉANCE DE TIRS AU BUT</h2><p id="shootoutInfo">Choisis la direction de ton tir.</p><div id="shootoutScore" style="font-size:24px;font-weight:900;margin:14px">0 — 0</div><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="shootoutChoice" data-shot="left">GAUCHE</button><button class="shootoutChoice" data-shot="center">CENTRE</button><button class="shootoutChoice" data-shot="right">DROITE</button></div><p id="shootoutFeedback" style="min-height:24px;color:#b8c8ef"></p></div></div>
+
+<div id="hallPanel"><div class="hall-card"><h2>🏆 PALMARÈS NEON CARBALL</h2><div class="hall-stats"><div class="hall-stat"><strong id="hallWins">0</strong><small>Tournois gagnés</small></div><div class="hall-stat"><strong id="hallBest">0</strong><small>Meilleur score</small></div><div class="hall-stat"><strong id="hallPlayed">0</strong><small>Matchs enregistrés</small></div></div><h3 style="margin:18px 0 8px">Derniers matchs</h3><div id="hallMatches"></div><button id="closeHall" type="button" style="background:#34466b">FERMER</button><button id="clearHall" type="button" style="background:#713b4b">EFFACER L’HISTORIQUE LOCAL</button><p style="font-size:11px;color:#91a8db;line-height:1.4">Données conservées dans le stockage local de ce navigateur. Elles ne sont pas synchronisées entre appareils.</p></div></div>
+
 <div id="flash"></div>
 <script type="module">
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js";
@@ -800,7 +815,7 @@ function cam(dt){
  camera.position.lerp(p,1-Math.pow(.001,dt));camera.lookAt(target.x,target.y+1,target.z)
 }
 function fmt(s){s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
-function loop(){requestAnimationFrame(loop);refreshMobileUI();const dt=Math.min(clock.getDelta(),.033);if(running&&!paused){remaining-=dt;commentaryVoice(dt);document.querySelector("#timer").textContent=fmt(remaining);cars.forEach((c,i)=>i?ai(c,dt):human(c,dt));ballPhysics(dt);collisions(dt);cam(dt);document.querySelector("#fill").style.width=cars[0].userData.boost+"%";if(remaining<=0){running=false;if(activeTournamentMatch){if(blue===orange){startTournamentShootout();}else{persistTournamentResult(blue,orange).finally(()=>{activeTournamentMatch=null;});}}speakMatch(blue===orange?"Coup de sifflet final ! Match nul, "+blue+" partout. Quelle bataille !":blue>orange?"Coup de sifflet final ! "+blueName+" l’emporte "+blue+" à "+orange+". Victoire méritée !":"Coup de sifflet final ! "+orangeName+" l’emporte "+orange+" à "+blue+". Quelle performance !",blue===orange?"Full time! A draw at "+blue+" all. What a battle!":blue>orange?"Full time! "+blueName+" win "+blue+" to "+orange+". A deserved victory!":"Full time! "+orangeName+" win "+orange+" to "+blue+". What a performance!");const verdict=blue>orange?"VICTOIRE !":blue<orange?"DÉFAITE":"MATCH NUL";document.querySelector("#flash").innerHTML=verdict+"<br><small>FIN DU MATCH · "+blue+" — "+orange+"</small>";document.querySelector("#flash").style.display="block";setTimeout(()=>{document.querySelector("#flash").style.display="none";document.querySelector("#menu").style.display="flex";document.querySelector("#score").style.display="none";document.querySelector("#boost").style.display="none";document.querySelector("#help").style.display="none";document.querySelector("#pauseBtn").style.display="none";document.querySelector("#pauseMenu").style.display="none";paused=false},2200)}}renderer.render(scene,camera)}
+function loop(){requestAnimationFrame(loop);refreshMobileUI();const dt=Math.min(clock.getDelta(),.033);if(running&&!paused){remaining-=dt;commentaryVoice(dt);document.querySelector("#timer").textContent=fmt(remaining);cars.forEach((c,i)=>i?ai(c,dt):human(c,dt));ballPhysics(dt);collisions(dt);cam(dt);document.querySelector("#fill").style.width=cars[0].userData.boost+"%";if(remaining<=0){running=false;if(!activeTournamentMatch){saveHallMatch({homeName:blueName,awayName:orangeName,homeScore:blue,awayScore:orange});}if(activeTournamentMatch){if(blue===orange){startTournamentShootout();}else{persistTournamentResult(blue,orange).finally(()=>{activeTournamentMatch=null;});}}speakMatch(blue===orange?"Coup de sifflet final ! Match nul, "+blue+" partout. Quelle bataille !":blue>orange?"Coup de sifflet final ! "+blueName+" l’emporte "+blue+" à "+orange+". Victoire méritée !":"Coup de sifflet final ! "+orangeName+" l’emporte "+orange+" à "+blue+". Quelle performance !",blue===orange?"Full time! A draw at "+blue+" all. What a battle!":blue>orange?"Full time! "+blueName+" win "+blue+" to "+orange+". A deserved victory!":"Full time! "+orangeName+" win "+orange+" to "+blue+". What a performance!");const verdict=blue>orange?"VICTOIRE !":blue<orange?"DÉFAITE":"MATCH NUL";document.querySelector("#flash").innerHTML=verdict+"<br><small>FIN DU MATCH · "+blue+" — "+orange+"</small>";document.querySelector("#flash").style.display="block";setTimeout(()=>{document.querySelector("#flash").style.display="none";document.querySelector("#menu").style.display="flex";document.querySelector("#score").style.display="none";document.querySelector("#boost").style.display="none";document.querySelector("#help").style.display="none";document.querySelector("#pauseBtn").style.display="none";document.querySelector("#pauseMenu").style.display="none";paused=false},2200)}}renderer.render(scene,camera)}
 function applySky(){
  if(!scene)return;
  const sky={night:{bg:0x050914,fog:0x050914},sunset:{bg:0x3b1837,fog:0x3b1837},day:{bg:0x73b8e8,fog:0x73b8e8}}[skyType]||{bg:0x050914,fog:0x050914};
@@ -844,6 +859,41 @@ async function connectRoom(create){if(!activeUser){setRoomStatus("Connecte-toi d
 document.querySelector("#createRoom").addEventListener("click",()=>connectRoom(true));
 document.querySelector("#joinRoom").addEventListener("click",()=>connectRoom(false));
 document.querySelector("#leaveRoom").addEventListener("click",async()=>{if(lobbyChannel){await supabase.removeChannel(lobbyChannel);lobbyChannel=null;}document.querySelector("#roomPlayers").textContent="";setRoomStatus("Tu as quitté le salon.");});
+
+const HALL_STORAGE_KEY="neonCarballHall_v1";
+function readHall(){
+ try{const value=JSON.parse(localStorage.getItem(HALL_STORAGE_KEY)||"{}");return{matches:Array.isArray(value.matches)?value.matches:[],wins:Array.isArray(value.wins)?value.wins:[]};}
+ catch(e){return{matches:[],wins:[]};}
+}
+function writeHall(data){try{localStorage.setItem(HALL_STORAGE_KEY,JSON.stringify(data));}catch(e){console.warn("Palmarès local indisponible",e);}}
+function saveHallMatch(entry){
+ const data=readHall();data.matches.unshift({...entry,id:entry.id||("match-"+Date.now()+"-"+Math.random().toString(36).slice(2,7)),date:new Date().toISOString()});
+ data.matches=data.matches.slice(0,50);writeHall(data);renderHall();
+}
+function saveHallTournamentWin(tournamentId,champion){
+ const data=readHall();if(!data.wins.some(w=>w.tournamentId===tournamentId)){data.wins.unshift({tournamentId,champion,date:new Date().toISOString()});data.wins=data.wins.slice(0,100);writeHall(data);}renderHall();
+}
+function renderHall(){
+ const data=readHall(),best=data.matches.reduce((n,m)=>Math.max(n,Number(m.homeScore)||0,Number(m.awayScore)||0),0);
+ document.querySelector("#hallWins").textContent=data.wins.length;
+ document.querySelector("#hallBest").textContent=best;
+ document.querySelector("#hallPlayed").textContent=data.matches.length;
+ const list=document.querySelector("#hallMatches");list.replaceChildren();
+ if(!data.matches.length){const empty=document.createElement("p");empty.textContent="Aucun match enregistré pour le moment. Joue un match pour commencer ton historique.";empty.style.color="#aabce3";list.appendChild(empty);}
+ for(const m of data.matches){
+  const card=document.createElement("div");card.className="hall-match";
+  const title=document.createElement("strong");title.textContent=(m.homeName||"Équipe bleue")+"  "+m.homeScore+" — "+m.awayScore+"  "+(m.awayName||"Équipe orange");
+  const meta=document.createElement("small");meta.textContent=(m.tournamentName?m.tournamentName+" · ":"Match amical · ")+new Date(m.date).toLocaleString("fr-FR");
+  card.append(title,meta);
+  if(m.shootout){const detail=document.createElement("div");detail.style.cssText="margin-top:5px;color:#8bd4ff;font-size:12px;font-weight:700";detail.textContent="Tirs au but : "+m.shootout.home+" — "+m.shootout.away+" · Vainqueur : "+m.shootout.winner;card.appendChild(detail);}
+  list.appendChild(card);
+ }
+}
+document.querySelector("#showHall").addEventListener("click",()=>{renderHall();document.querySelector("#hallPanel").style.display="block";});
+document.querySelector("#closeHall").addEventListener("click",()=>document.querySelector("#hallPanel").style.display="none");
+document.querySelector("#clearHall").addEventListener("click",()=>{if(confirm("Effacer les matchs et le palmarès enregistrés sur ce navigateur ?")){writeHall({matches:[],wins:[]});renderHall();}});
+renderHall();
+
 let activeTournamentMatch = null;
 let activeTournamentId = null;
 async function refreshSavedTournaments() {
@@ -938,6 +988,7 @@ function chooseShootoutDirection(direction){
   document.querySelector("#shootoutInfo").textContent="Séance terminée ! "+(s.home>s.away?document.querySelector("#blueTeamName").value:document.querySelector("#orangeTeamName").value)+" remporte la séance.";
   document.querySelectorAll(".shootoutChoice").forEach(b=>b.disabled=true);
   document.querySelector("#shootoutFeedback").textContent="Qualification du vainqueur en cours…";
+  saveHallMatch({homeName:document.querySelector("#blueTeamName").value,awayName:document.querySelector("#orangeTeamName").value,homeScore:blue,awayScore:orange,tournamentName:document.querySelector("#savedTournamentSelect").selectedOptions[0]?.textContent||"Tournoi",shootout:{home:s.home,away:s.away,winner:s.home>s.away?document.querySelector("#blueTeamName").value:document.querySelector("#orangeTeamName").value}});
   persistTournamentResult(blue,orange,winnerId).finally(()=>{activeTournamentMatch=null;});
   setTimeout(()=>{document.querySelector("#shootoutPanel").style.display="none";document.querySelectorAll(".shootoutChoice").forEach(b=>b.disabled=false);shootout=null;document.querySelector("#menu").style.display="flex";},2600);
   return;
@@ -951,6 +1002,7 @@ async function persistTournamentResult(homeScore,awayScore,shootoutWinnerId=null
  if(!match||!tournamentId||!activeUser){status.textContent="Enregistrement annulé : match, tournoi ou session utilisateur manquant. Reconnecte-toi et recharge le match.";status.style.color="#ff9b9b";return;}
  try{
   const winnerId=shootoutWinnerId||(homeScore===awayScore?null:(homeScore>awayScore?match.home_team_id:match.away_team_id));
+  if(!shootoutWinnerId){saveHallMatch({homeName:document.querySelector("#blueTeamName").value,awayName:document.querySelector("#orangeTeamName").value,homeScore,awayScore,tournamentName:document.querySelector("#savedTournamentSelect").selectedOptions[0]?.textContent||"Tournoi"});}
   status.textContent="Enregistrement du score "+homeScore+"–"+awayScore+"…";status.style.color="#ffd28a";
   const {data:savedMatch,error:scoreError}=await supabase.from("nc_tournament_matches").update({home_score:homeScore,away_score:awayScore,status:"completed",played_at:new Date().toISOString()}).eq("id",match.id).eq("tournament_id",tournamentId).select("id,home_score,away_score,status").maybeSingle();
   if(scoreError)throw scoreError;
@@ -965,7 +1017,7 @@ async function persistTournamentResult(homeScore,awayScore,shootoutWinnerId=null
    if(!advancedMatch||advancedMatch[field]!==winnerId)throw new Error("Le vainqueur n’a pas pu être inscrit dans le prochain match. Vérifie les règles RLS de nc_tournament_matches.");
   }
   const remaining=allMatches.some(m=>m.id!==match.id&&m.status==="scheduled");
-  if(!remaining){const {error:doneError}=await supabase.from("nc_tournaments").update({status:"completed",updated_at:new Date().toISOString()}).eq("id",tournamentId);if(doneError)throw doneError;status.textContent="Score enregistré : "+homeScore+"–"+awayScore+". TOURNOI TERMINÉ !";}
+  if(!remaining){saveHallTournamentWin(tournamentId,document.querySelector("#blueTeamName").value);const {error:doneError}=await supabase.from("nc_tournaments").update({status:"completed",updated_at:new Date().toISOString()}).eq("id",tournamentId);if(doneError)throw doneError;status.textContent="Score enregistré : "+homeScore+"–"+awayScore+". TOURNOI TERMINÉ !";}
   else {const {error:progressError}=await supabase.from("nc_tournaments").update({status:"in_progress",updated_at:new Date().toISOString()}).eq("id",tournamentId);if(progressError)throw progressError;status.textContent="Score enregistré : "+homeScore+"–"+awayScore+". Vainqueur qualifié automatiquement pour le prochain tour.";}
   await refreshSavedTournaments();
   await displaySavedTournamentBracket();
