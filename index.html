@@ -63,7 +63,7 @@ button:hover{background:#4387ff}
 @keyframes impactPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.25)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.8)}}
 .shootout-power{height:10px;border:1px solid #45638d;border-radius:9px;overflow:hidden;background:#071326;margin:8px 0 4px}.shootout-power>div{height:100%;width:0;background:linear-gradient(90deg,#36e5ff,#fff36d,#ff7b49);box-shadow:0 0 12px #38eaff}
 #shootoutPanel.shake{animation:shootoutShake .32s linear}@keyframes shootoutShake{0%,100%{transform:translate(0,0)}20%{transform:translate(-5px,2px)}40%{transform:translate(5px,-2px)}60%{transform:translate(-3px,-1px)}80%{transform:translate(3px,1px)}}
-.shootoutChoice:disabled{opacity:.5}
+.shootoutChoice:disabled{opacity:.5}body.shootout-shake{animation:shootoutShake .32s linear}
 
 </style>
 </head>
@@ -994,7 +994,7 @@ function playShootoutAnimation(direction,keeper,scored){
  const dive={left:["30%","translateX(-50%) rotate(-68deg)"],center:["50%","translateX(-50%) rotate(12deg) scale(1.12)"],right:["70%","translateX(-50%) rotate(68deg)"]}[keeper];
  keeperEl.style.left=dive[0];keeperEl.style.transform=dive[1];
  ballEl.classList.add("flying");ballEl.style.left=target;ballEl.style.top="42px";ballEl.style.bottom="auto";
- setTimeout(()=>{impact.textContent=scored?"BUT !":"ARRÊT !";impact.style.color=scored?"#8dffbd":"#ff9b9b";impact.classList.remove("show");void impact.offsetWidth;impact.classList.add("show");panel.classList.remove("shake");void panel.offsetWidth;panel.classList.add("shake");},620);
+ setTimeout(()=>{impact.textContent=scored?"BUT !":"ARRÊT !";impact.style.color=scored?"#8dffbd":"#ff9b9b";impact.classList.remove("show");void impact.offsetWidth;impact.classList.add("show");panel.classList.remove("shake");void panel.offsetWidth;panel.classList.add("shake");document.body.classList.remove("shootout-shake");void document.body.offsetWidth;document.body.classList.add("shootout-shake");setTimeout(()=>document.body.classList.remove("shootout-shake"),360);},620);
 }
 function updateShootoutUI(){
  const s=shootout;if(!s)return;
