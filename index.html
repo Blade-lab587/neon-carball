@@ -328,42 +328,10 @@ supabase.auth.onAuthStateChange((_event, session) => renderAccount(session));
 
 let scene,camera,renderer,clock,ball,cars=[],running=false,paused=false,ballCam=false;
 let blue=0,orange=0,remaining=300,lastGoal=0,perTeam=1,diff="normal",carType="balanced"; let blueName="NEON BLUE",orangeName="TURBO ORANGE",blueColor=0x168cff,orangeColor=0xff6d20; let stadiumScoreTextures=[];let stadiumType="neon",skyType="night";
-let voiceLang="fr",commentaryClock=0,lastCommentary=0,lastCarVoice=0,lastEventVoice=0,lastHeightState=false,lastPressureState=0,lastBallSpeed=0,lastCounterPressure=0,lastFinalCall=false,lastNearMiss=0;
-const voiceSupported=("speechSynthesis" in window)&&("SpeechSynthesisUtterance" in window);
-function speakMatch(fr,en,forceLang){
- if(!voiceSupported)return;
- const lang=forceLang||voiceLang;voiceLang=lang==="fr"?"en":"fr";
- try{
-  const synth=window.speechSynthesis;
-  if(synth.speaking&&performance.now()-lastEventVoice<1800)return;
-  synth.cancel();
-  const u=new SpeechSynthesisUtterance(lang==="fr"?fr:en);
-  u.lang=lang==="fr"?"fr-FR":"en-GB";u.rate=1.0;u.pitch=.94;u.volume=.92;
-  const voices=synth.getVoices(),matches=voices.filter(v=>v.lang.toLowerCase().startsWith(lang));
-  if(matches.length)u.voice=matches.find(v=>v.default)||matches[0];
-  synth.speak(u);lastEventVoice=performance.now();
- }catch(e){}
-}
-function matchStartVoice(){playSfx("whistle");commentaryClock=0;lastCommentary=0;lastHeightState=false;lastPressureState=0;lastBallSpeed=0;lastCounterPressure=0;lastFinalCall=false;lastNearMiss=0;speakMatch("C'est parti pour NEON CARBALL ! Les deux équipes sont en place, le coup d'envoi est donné !","And we're off in NEON CARBALL! Both teams are ready and the kickoff is underway!","fr");}
-function commentaryVoice(dt){
- if(!ball||!running)return;
- commentaryClock+=dt;
- const p=ball.mesh.position,speed=ball.vel.length(),airborne=p.y>3.25,pressure=Math.abs(p.z)>8.5?Math.sign(p.z):0;
- const nearGoal=Math.abs(p.z)>10.4&&Math.abs(p.x)<5.4;
- if(!lastFinalCall&&remaining<=10&&remaining>0){lastFinalCall=true;lastCommentary=commentaryClock;speakMatch("Les dix dernières secondes ! Il faut tout donner !","Ten seconds to go! Everything on the line!");}
- else if(nearGoal&&speed>10&&commentaryClock-lastNearMiss>7&&commentaryClock-lastCommentary>4){lastNearMiss=commentaryClock;lastCommentary=commentaryClock;speakMatch("Ça passe tout près ! Quelle occasion, mais le ballon n'est pas au fond !","So close! What a chance, but the ball stays out!");}
- else if(airborne&&!lastHeightState&&commentaryClock-lastCommentary>4){lastCommentary=commentaryClock;speakMatch("La balle s'envole ! Il peut y avoir un duel aérien !","The ball is up! We could have an aerial challenge!");}
- else if(pressure!==0&&pressure!==lastPressureState&&commentaryClock-lastCommentary>5){lastCommentary=commentaryClock;speakMatch(pressure>0?"Danger devant le but orange ! La défense doit intervenir !":"Grosse occasion devant le but bleu ! Ça chauffe !",pressure>0?"Danger around the orange goal! The defence has to react!":"A big chance at the blue goal! Things are heating up!");}
- else if(lastCounterPressure!==0&&pressure!==0&&pressure!==lastCounterPressure&&commentaryClock-lastCommentary>5){lastCommentary=commentaryClock;speakMatch("Renversement rapide ! Ça peut partir en contre-attaque !","Quick turnover! This could be a counterattack!");}
- else if(speed>17&&lastBallSpeed<=17&&commentaryClock-lastCommentary>4){lastCommentary=commentaryClock;speakMatch("Quelle frappe ! La balle part à toute vitesse !","What a strike! The ball is flying at pace!");}
- lastHeightState=airborne;if(pressure!==0)lastCounterPressure=pressure;lastPressureState=pressure;lastBallSpeed=speed;
- if(commentaryClock-lastCommentary<16)return;lastCommentary=commentaryClock;
- if(blue===orange)speakMatch("Toujours "+blue+" partout. Tout reste à jouer, aucune équipe ne lâche !","Still "+blue+" all. It's all to play for and neither side is giving an inch!");
- else if(Math.abs(blue-orange)<=1)speakMatch("Le score est de "+blue+" à "+orange+". Rien n'est joué, chaque action compte !","It's "+blue+" to "+orange+". Nothing is settled; every play matters!");
- else if(blue>orange)speakMatch(blueName+" mène "+blue+" à "+orange+". L'équipe orange doit réagir !",blueName+" lead "+blue+" to "+orange+". The orange team needs a response!");
- else speakMatch(orangeName+" mène "+orange+" à "+blue+". Les bleus doivent trouver la solution !",orangeName+" lead "+orange+" to "+blue+". The blue side needs an answer!");
-}
-function boostVoice(){speakMatch("Boost activé ! Accélération maximale, fonce vers le ballon !","Boost engaged! Maximum acceleration—get to that ball!");}
+// Les commentaires vocaux ont été retirés ; les effets sonores du jeu restent actifs.
+function matchStartVoice(){playSfx("whistle")}
+function commentaryVoice(){}
+function boostVoice(){}
 function togglePause(force){if(!running)return;paused=typeof force==="boolean"?force:!paused;document.querySelector("#pauseMenu").style.display=paused?"flex":"none";document.querySelector("#pauseBtn").textContent=paused?"▶ REPRENDRE":"Ⅱ PAUSE";if(paused){for(const k in K)K[k]=0;document.querySelectorAll(".touch-btn.pressed").forEach(b=>b.classList.remove("pressed"));}refreshMobileUI()}
 const K={}; addEventListener("keydown",e=>{const key=e.key.toLowerCase();if(key==="p"||key==="escape"){e.preventDefault();if(!e.repeat)togglePause();return}K[key]=1;if([" ","arrowup","arrowdown","arrowleft","arrowright"].includes(key))e.preventDefault();if(key==="c")ballCam=!ballCam;if(key==="r"&&ball)resetBall()});
 addEventListener("keyup",e=>K[e.key.toLowerCase()]=0);
@@ -430,6 +398,11 @@ function car(team,ai,index){
  const accent=team?new THREE.Color(modelGlow).offsetHSL(0,-.05,.04).getHex():modelGlow;
  const bodySize={balanced:[2.15,.52,3.45],speed:[2.02,.46,3.7],heavy:[2.45,.62,3.5],phantom:[1.95,.44,3.35],nova:[2.08,.48,3.65],rampage:[2.6,.66,3.55],pulse:[2.12,.5,3.6]}[type]||[2.15,.52,3.45];
  const body=new THREE.Mesh(new THREE.BoxGeometry(...bodySize),mat(teamColor));body.position.y=.72;body.castShadow=true;g.add(body);
+ // Low aerodynamic front splitter and sculpted nose, keeping the existing physics footprint.
+ const nose=new THREE.Mesh(new THREE.BoxGeometry(bodySize[0]*.78,.2,.72),new THREE.MeshStandardMaterial({color:accent,metalness:.62,roughness:.24}));
+ nose.position.set(0,.67,bodySize[2]*.48);nose.rotation.x=-.08;nose.castShadow=true;g.add(nose);
+ const underGlow=new THREE.Mesh(new THREE.BoxGeometry(bodySize[0]*.72,.035,bodySize[2]*.72),new THREE.MeshBasicMaterial({color:accent,transparent:true,opacity:.48}));
+ underGlow.position.set(0,.43,0);g.add(underGlow);
  // Align the visible front with the car's forward direction (+Z).
  const hood=new THREE.Mesh(new THREE.BoxGeometry(bodySize[0]*.84,.22,type==='rampage'?1.18:1.05),mat(accent));hood.position.set(0,.98,1.12);hood.castShadow=true;g.add(hood);
  // Deux nervures fines donnent du relief au capot sans changer le gabarit de collision.
@@ -515,8 +488,21 @@ function arena(){
  scene.add(new THREE.HemisphereLight(0x9bbcff,0x090b18,2.8));
  const l=new THREE.DirectionalLight(0xffffff,3.2);l.position.set(8,18,7);l.castShadow=true;scene.add(l);
  const floor=new THREE.Mesh(new THREE.BoxGeometry(50,.5,36),mat(palette.wall));floor.position.y=-.25;floor.receiveShadow=true;scene.add(floor);
- const field=new THREE.Mesh(new THREE.PlaneGeometry(48,34),new THREE.MeshStandardMaterial({color:palette.grass,roughness:.9}));
+ // Rounded-corner arena floor inspired by car-soccer stadiums.
+ const fieldShape=new THREE.Shape(),halfW=24,halfD=17,corner=5;
+ fieldShape.moveTo(-halfW+corner,-halfD);fieldShape.lineTo(halfW-corner,-halfD);fieldShape.quadraticCurveTo(halfW,-halfD,halfW,-halfD+corner);
+ fieldShape.lineTo(halfW,halfD-corner);fieldShape.quadraticCurveTo(halfW,halfD,halfW-corner,halfD);
+ fieldShape.lineTo(-halfW+corner,halfD);fieldShape.quadraticCurveTo(-halfW,halfD,-halfW,halfD-corner);
+ fieldShape.lineTo(-halfW,-halfD+corner);fieldShape.quadraticCurveTo(-halfW,-halfD,-halfW+corner,-halfD);
+ const field=new THREE.Mesh(new THREE.ShapeGeometry(fieldShape,10),new THREE.MeshStandardMaterial({color:palette.grass,roughness:.88}));
  field.rotation.x=-Math.PI/2;field.position.y=.01;field.receiveShadow=true;scene.add(field);
+ // Soft luminous perimeter emphasizes the rounded arena footprint.
+ const perimeter=new THREE.Line(new THREE.BufferGeometry().setFromPoints([
+  new THREE.Vector3(-19,0.065,-17),new THREE.Vector3(19,0.065,-17),new THREE.Vector3(24,0.065,-12),
+  new THREE.Vector3(24,0.065,12),new THREE.Vector3(19,0.065,17),new THREE.Vector3(-19,0.065,17),
+  new THREE.Vector3(-24,0.065,12),new THREE.Vector3(-24,0.065,-12),new THREE.Vector3(-19,0.065,-17)
+ ]),new THREE.LineBasicMaterial({color:stadiumType==="ember"?0xff8b54:0x75eaff,transparent:true,opacity:.8}));
+ scene.add(perimeter);
  // Alternating grass bands add depth without changing the playable dimensions.
  for(let i=0;i<13;i++){
   const stripe=new THREE.Mesh(new THREE.PlaneGeometry(48,2.6),new THREE.MeshStandardMaterial({color:i%2?palette.stripeB:palette.stripeA,roughness:1}));
@@ -676,7 +662,8 @@ function makeBall(){
  const radius=1.05;
  const m=new THREE.Mesh(new THREE.SphereGeometry(radius,32,24),new THREE.MeshStandardMaterial({color:0xf4f7ff,metalness:.18,roughness:.28}));m.castShadow=true;group.add(m);
  // Dark hexagonal panels give the ball a recognisable football pattern.
- const panelMat=new THREE.MeshStandardMaterial({color:0x172237,roughness:.72,metalness:.08});
+ const panelMat=new THREE.MeshStandardMaterial({color:0x101827,roughness:.68,metalness:.12});
+ const accentPanelMat=new THREE.MeshStandardMaterial({color:0x38cfff,emissive:0x0879ad,emissiveIntensity:.38,roughness:.38,metalness:.28});
  const normals=[
   [0,1,0],[0,-1,0],[1,0,0],[-1,0,0],[0,0,1],[0,0,-1],
   [.58,.58,.58],[-.58,.58,.58],[.58,.58,-.58],[-.58,.58,-.58],
@@ -684,7 +671,7 @@ function makeBall(){
  ];
  for(const n of normals){
   const normal=new THREE.Vector3(...n).normalize();
-  const patch=new THREE.Mesh(new THREE.CircleGeometry(.205,6),panelMat);
+  const patch=new THREE.Mesh(new THREE.CircleGeometry(.245,5),normals.indexOf(n)%4===0?accentPanelMat:panelMat);
   patch.position.copy(normal).multiplyScalar(radius*.997);
   patch.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),normal);
   patch.castShadow=true;group.add(patch);
@@ -723,7 +710,7 @@ function drive(c,th,st,boost,dt){
 }
 function human(c,dt){
  let t=0,s=0;if(K.w||K.z||K.arrowup)t=1;if(K.s||K.arrowdown)t=-.65;if(K.a||K.q||K.arrowleft)s=1;if(K.d||K.arrowright)s=-1;
- if(K[" "]&&!c.userData.voiceBoost&&c.userData.boost>0){boostVoice();c.userData.voiceBoost=true}if(!K[" "])c.userData.voiceBoost=false;
+ 
  drive(c,t,s,K[" "],dt);
  if(K.shift&&!c.userData.onGround&&c.userData.jumps==1){c.userData.vel.y=7.5;c.userData.jumps=2}
  else if(K.shift&&c.userData.onGround){c.userData.vel.y=8;c.userData.onGround=false;c.userData.jumps=1}
