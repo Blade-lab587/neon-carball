@@ -613,6 +613,28 @@ function stadiumDecor(){
   const rail=new THREE.Mesh(new THREE.BoxGeometry(.14,.14,29),side<0?blueGlow:orangeGlow);
   rail.position.set(side*28.4,5.0,0);scene.add(rail);
  }
+ // Outer apron and distant sci-fi skyline give the arena a sense of place.
+ const apron=new THREE.Mesh(new THREE.PlaneGeometry(100,82),new THREE.MeshStandardMaterial({color:stadiumType==="classic"?0x26333b:stadiumType==="ember"?0x24171b:0x080f20,roughness:.96}));
+ apron.rotation.x=-Math.PI/2;apron.position.set(0,-.56,0);scene.add(apron);
+ const skylineMat=new THREE.MeshStandardMaterial({color:stadiumType==="classic"?0x263b42:stadiumType==="ember"?0x3b2026:0x101d38,metalness:.35,roughness:.62,emissive:stadiumType==="ember"?0x250b08:0x071a35,emissiveIntensity:.45});
+ const skylineGlow=new THREE.MeshBasicMaterial({color:stadiumType==="ember"?0xff713c:stadiumType==="classic"?0x8de6b0:0x32cfff});
+ for(let i=0;i<18;i++){
+  const side=i%2===0?-1:1, z=-34+Math.floor(i/2)*7.5;
+  const h=5+(i%5)*2.1,w=2.5+(i%3)*1.1;
+  const tower=new THREE.Mesh(new THREE.BoxGeometry(w,h,2.2),skylineMat);
+  tower.position.set(side*(34+(i%3)*3),h/2-0.5,z);scene.add(tower);
+  const strip=new THREE.Mesh(new THREE.BoxGeometry(.08,h*.72,.06),skylineGlow);
+  strip.position.set(tower.position.x-side*(w/2+.045),h*.53-0.5,z+1.13);scene.add(strip);
+ }
+ // Roof trusses and suspended light bars add stadium scale while keeping the sky open.
+ for(const z of [-13,0,13]){
+  const beam=new THREE.Mesh(new THREE.BoxGeometry(59,.18,.22),mat(stadiumType==="ember"?0x6a382d:0x42658b));
+  beam.position.set(0,11.2,z);scene.add(beam);
+  for(const x of [-20,-10,0,10,20]){
+   const lamp=new THREE.Mesh(new THREE.BoxGeometry(1.15,.16,.5),new THREE.MeshBasicMaterial({color:0xe9fbff}));
+   lamp.position.set(x,11.05,z);scene.add(lamp);
+  }
+ }
 }
 function drawStadiumScores(){
  for(const board of stadiumScoreTextures){
@@ -667,7 +689,13 @@ function makeBall(){
   patch.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),normal);
   patch.castShadow=true;group.add(patch);
  }
- const glow=new THREE.PointLight(0x9defff,1.5,6);glow.position.y=.2;group.add(glow);
+ // Fine seam rings and a restrained halo make the ball easier to read in motion.
+ const seamMat=new THREE.MeshBasicMaterial({color:0x91dfff,transparent:true,opacity:.38});
+ for(const tilt of [0,Math.PI/2]){
+  const seam=new THREE.Mesh(new THREE.TorusGeometry(radius*1.003,.012,5,64),seamMat);
+  seam.rotation.x=tilt;group.add(seam);
+ }
+ const glow=new THREE.PointLight(0x9defff,1.15,5);glow.position.y=.2;group.add(glow);
  group.position.set(0,radius,0);scene.add(group);ball={mesh:group,vel:new THREE.Vector3(),radius};
 }
 function resetBall(){
@@ -830,7 +858,7 @@ function loop(){requestAnimationFrame(loop);refreshMobileUI();const dt=Math.min(
 function applySky(){
  if(!scene)return;
  const sky={night:{bg:0x050914,fog:0x050914},sunset:{bg:0x3b1837,fog:0x3b1837},day:{bg:0x73b8e8,fog:0x73b8e8}}[skyType]||{bg:0x050914,fog:0x050914};
- scene.background=new THREE.Color(sky.bg);scene.fog=new THREE.Fog(sky.fog,35,80);
+ scene.background=new THREE.Color(sky.bg);scene.fog=new THREE.Fog(sky.fog,42,105);
 }
 function init(){
  scene=new THREE.Scene();scene.background=new THREE.Color(0x050914);scene.fog=new THREE.Fog(0x050914,35,80);
