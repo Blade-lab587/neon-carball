@@ -256,6 +256,17 @@ async function saveCustomTeams() {
 }
 async function renderAccount(session) {
  activeUser = session?.user || null;
+ if (activeUser?.isLocalGuest) {
+  document.querySelector("#accountState").textContent = "Invité local";
+  document.querySelector("#signInBtn").style.display = "none";
+  document.querySelector("#signOutBtn").style.display = "block";
+  document.querySelector("#saveProfileBtn").style.display = "none";
+  document.querySelector("#playerName").value = activeUser.user_metadata?.display_name || "";
+  setAccountMessage("Session locale active : jeu disponible. Sauvegardes cloud indisponibles.");
+  setSavedTeamsStatus("Mode invité local : sauvegardes cloud indisponibles.", true);
+  renderGarage();
+  return;
+ }
  document.querySelector("#accountState").textContent = activeUser ? "Connecté" : "Non connecté";
  document.querySelector("#signInBtn").style.display = activeUser ? "none" : "block";
  document.querySelector("#signOutBtn").style.display = activeUser ? "block" : "none";
@@ -285,7 +296,7 @@ async function renderAccount(session) {
  }
 }
 document.querySelector("#saveTeamsBtn").addEventListener("click", saveCustomTeams);
-document.querySelector("#signInBtn").addEventListener("click",async()=>{const display_name=document.querySelector("#playerName").value.trim();if(!display_name)return setAccountMessage("Choisis d’abord ton pseudo.",true);const button=document.querySelector("#signInBtn");button.disabled=true;setAccountMessage("Création de ta session joueur…");try{const {data,error}=await supabase.auth.signInAnonymously({options:{data:{display_name}}});if(error)throw error;await renderAccount(data.session);setAccountMessage("Bienvenue "+display_name+" ! Session joueur active.");}catch(e){setAccountMessage("Connexion invité impossible : "+(e.message||"erreur")+". Vérifie que l’authentification anonyme est activée dans Supabase.",true);}finally{button.disabled=false;}});
+document.querySelector("#signInBtn").addEventListener("click",async()=>{const display_name=document.querySelector("#playerName").value.trim();if(!display_name)return setAccountMessage("Choisis d’abord ton pseudo.",true);const button=document.querySelector("#signInBtn");button.disabled=true;setAccountMessage("Création de ta session joueur…");try{const {data,error}=await supabase.auth.signInAnonymously({options:{data:{display_name}}});if(error)throw error;await renderAccount(data.session);setAccountMessage("Bienvenue "+display_name+" ! Session joueur active.");}catch(e){const localUser={id:"local-"+display_name.toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,20),isLocalGuest:true,user_metadata:{display_name}};localStorage.setItem("neonCarballLocalGuest",JSON.stringify(localUser));await renderAccount({user:localUser});setAccountMessage("Bienvenue "+display_name+" ! Session locale active. Les sauvegardes cloud nécessitent Supabase.");}finally{button.disabled=false;}});
 document.querySelector("#saveProfileBtn").addEventListener("click", async () => {
  if (!activeUser) return setAccountMessage("Connecte-toi pour sauvegarder ton profil.", true);
  const display_name = document.querySelector("#playerName").value.trim();
@@ -302,13 +313,15 @@ document.querySelector("#saveProfileBtn").addEventListener("click", async () => 
  finally { button.disabled = false; }
 });
 document.querySelector("#signOutBtn").addEventListener("click", async () => {
+ if (activeUser?.isLocalGuest) { localStorage.removeItem("neonCarballLocalGuest"); await renderAccount(null); setAccountMessage("Déconnexion effectuée."); return; }
  const { error } = await supabase.auth.signOut();
  if (error) return setAccountMessage(error.message, true);
  await renderAccount(null); setAccountMessage("Déconnexion effectuée.");
 });
 supabase.auth.getSession().then(({ data, error }) => {
  if (error) setAccountMessage("Impossible de vérifier la session : " + error.message, true);
- else renderAccount(data.session);
+ else if (data.session) renderAccount(data.session);
+ else { try { const saved=JSON.parse(localStorage.getItem("neonCarballLocalGuest")||"null"); if(saved?.isLocalGuest) renderAccount({user:saved}); else renderAccount(null); } catch { renderAccount(null); } }
 });
 supabase.auth.onAuthStateChange((_event, session) => renderAccount(session));
 
