@@ -65,6 +65,11 @@ button:hover{background:#4387ff}
 #shootoutPanel.shake{animation:shootoutShake .32s linear}@keyframes shootoutShake{0%,100%{transform:translate(0,0)}20%{transform:translate(-5px,2px)}40%{transform:translate(5px,-2px)}60%{transform:translate(-3px,-1px)}80%{transform:translate(3px,1px)}}
 .shootoutChoice:disabled{opacity:.5}body.shootout-shake{animation:shootoutShake .32s linear}
 
+
+#divisionBox{box-shadow:0 0 24px #168cff18,inset 0 0 24px #168cff0b}
+#divisionEmblem{box-shadow:0 0 18px #e8bd8355,inset 0 0 12px #fff3}
+#score{padding:8px 20px;border:1px solid #6dbaff66;border-radius:14px;background:linear-gradient(180deg,#07152dcc,#07152d66);box-shadow:0 0 24px #168cff44}
+#pauseBtn{box-shadow:0 0 16px #168cff55}
 </style>
 </head>
 <body>
@@ -98,17 +103,14 @@ button:hover{background:#4387ff}
 <button id="saveProfileBtn" type="button" style="display:none;margin-top:8px;padding:9px;font-size:13px;background:#176b62">SAUVEGARDER LE PSEUDO</button>
 <button id="signOutBtn" type="button" style="display:none;margin-top:8px;padding:9px;font-size:13px;background:#202c45">SE DÉCONNECTER</button>
 <div id="accountMessage" role="status" aria-live="polite" style="font-size:12px;color:#b8c8ef;margin-top:8px;line-height:1.4">Connecte-toi pour préparer la sauvegarde de ta progression.</div></div>
-<div id="garageBox" style="display:none;margin-top:12px;padding:12px;border:1px solid #334b78;border-radius:12px;background:#0a1325">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong>GARAGE</strong><strong id="walletCoins" style="color:#67e8f9">— pièces</strong></div>
-<div id="garageStatus" role="status" aria-live="polite" style="font-size:12px;color:#b8c8ef;margin:7px 0">Connecte-toi pour accéder au garage.</div>
-<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
-<button type="button" data-upgrade="engine" style="margin:0;padding:9px 4px;font-size:11px;background:#172b4a">MOTEUR<br><span data-level="engine">Niv. 0/5</span><br><span data-cost="engine">100 pièces</span></button>
-<button type="button" data-upgrade="boost" style="margin:0;padding:9px 4px;font-size:11px;background:#172b4a">BOOST<br><span data-level="boost">Niv. 0/5</span><br><span data-cost="boost">100 pièces</span></button>
-<button type="button" data-upgrade="handling" style="margin:0;padding:9px 4px;font-size:11px;background:#172b4a">MANIABILITÉ<br><span data-level="handling">Niv. 0/5</span><br><span data-cost="handling">100 pièces</span></button>
-</div>
-<div style="font-size:11px;color:#91a8db;margin-top:7px">Améliorations pour la voiture sélectionnée.</div>
-</div>
-<div id="teamBox" style="margin-top:12px;padding:12px;border:1px solid #334b78;border-radius:12px;background:#0a1325"><strong>ÉQUIPES PERSONNALISÉES</strong><label for="blueTeamName">Équipe bleue</label><input id="blueTeamName" maxlength="22" value="NEON BLUE" style="width:100%;padding:10px;background:#111b31;color:#fff"><label for="orangeTeamName">Équipe orange</label><input id="orangeTeamName" maxlength="22" value="TURBO ORANGE" style="width:100%;padding:10px;background:#111b31;color:#fff"><div style="display:flex;gap:8px"><label style="flex:1">Couleur bleue<input id="blueTeamColor" type="color" value="#168cff" style="display:block;width:100%;height:36px"></label><label style="flex:1">Couleur orange<input id="orangeTeamColor" type="color" value="#ff6d20" style="display:block;width:100%;height:36px"></label></div><button id="saveTeamsBtn" type="button" style="margin-top:8px;padding:10px;font-size:13px;background:#176b62">SAUVEGARDER MES ÉQUIPES</button><div id="savedTeamsStatus" role="status" style="font-size:12px;color:#b8c8ef;margin-top:6px">Connecte-toi pour sauvegarder tes équipes.</div><small style="color:#91a8db">Noms et couleurs appliqués au match local.</small></div>
+<div id="divisionBox" style="margin-top:12px;padding:14px;border:1px solid #3d6ca8;border-radius:14px;background:linear-gradient(135deg,#101d38,#0a1325)">
+<strong style="color:#8bd4ff;letter-spacing:1px">🏆 MODE DIVISION · SAISON 1</strong>
+<label for="gameMode">Mode de jeu</label><select id="gameMode"><option value="casual">Match amical</option><option value="division">Match classé · Division</option></select>
+<div style="display:flex;align-items:center;gap:12px;margin-top:10px"><div id="divisionEmblem" style="width:58px;height:58px;flex:0 0 58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#a96a42,#52301f);border:3px solid #e8bd83;font-size:25px">Ⅰ</div><div style="flex:1"><div id="divisionRank" style="font-size:20px;font-weight:900;color:#f0d3aa">BRONZE I</div><div id="divisionPoints" style="font-size:12px;color:#a9bce8">0 / 100 points</div></div></div>
+<div style="height:10px;background:#18243a;border-radius:10px;overflow:hidden;margin:10px 0"><div id="divisionProgress" style="height:100%;width:0%;background:linear-gradient(90deg,#45caff,#b58cff);transition:width .3s"></div></div>
+<div id="divisionStats" style="font-size:12px;color:#b8c8ef">0 victoire · 0 nul · 0 défaite</div>
+<div id="divisionMessage" role="status" style="font-size:12px;color:#8bd4ff;margin-top:8px">Gagne des matchs classés pour monter de division.</div>
+</div><div id="teamBox" style="margin-top:12px;padding:12px;border:1px solid #334b78;border-radius:12px;background:#0a1325"><strong>ÉQUIPES PERSONNALISÉES</strong><label for="blueTeamName">Équipe bleue</label><input id="blueTeamName" maxlength="22" value="NEON BLUE" style="width:100%;padding:10px;background:#111b31;color:#fff"><label for="orangeTeamName">Équipe orange</label><input id="orangeTeamName" maxlength="22" value="TURBO ORANGE" style="width:100%;padding:10px;background:#111b31;color:#fff"><div style="display:flex;gap:8px"><label style="flex:1">Couleur bleue<input id="blueTeamColor" type="color" value="#168cff" style="display:block;width:100%;height:36px"></label><label style="flex:1">Couleur orange<input id="orangeTeamColor" type="color" value="#ff6d20" style="display:block;width:100%;height:36px"></label></div><button id="saveTeamsBtn" type="button" style="margin-top:8px;padding:10px;font-size:13px;background:#176b62">SAUVEGARDER MES ÉQUIPES</button><div id="savedTeamsStatus" role="status" style="font-size:12px;color:#b8c8ef;margin-top:6px">Connecte-toi pour sauvegarder tes équipes.</div><small style="color:#91a8db">Noms et couleurs appliqués au match local.</small></div>
 <div id="tournamentBox" style="margin-top:12px;padding:12px;border:1px solid #334b78;border-radius:12px;background:#0a1325"><strong>MODE TOURNOI</strong><label for="tournamentSize">Format</label><select id="tournamentSize"><option value="4">4 équipes · demi-finales</option><option value="8">8 équipes · quarts de finale</option></select><label for="tournamentNames">Noms des équipes (une par ligne)</label><textarea id="tournamentNames" rows="4" style="width:100%;resize:vertical;padding:10px;background:#111b31;color:#fff" placeholder="NEON BLUE&#10;TURBO ORANGE&#10;ASTRAL FC&#10;NOVA UNITED"></textarea><button id="makeTournament" type="button" style="margin-top:8px;padding:10px">NOUVEAU TOURNOI · GÉNÉRER LE TABLEAU</button><button id="saveTournamentBtn" type="button" style="margin-top:8px;padding:10px;background:#176b62">SAUVEGARDER LE TOURNOI</button><label for="savedTournamentSelect">Tournoi sauvegardé</label><select id="savedTournamentSelect" style="width:100%;padding:10px;background:#111b31;color:#fff"><option value="">Choisis un tournoi</option></select><button id="loadNextTournamentMatch" type="button" style="margin-top:8px;padding:10px;background:#24558a">CHARGER LE PROCHAIN MATCH</button><button id="showTournamentBracket" type="button" style="margin-top:8px;padding:10px;background:#34466b">AFFICHER LE TABLEAU</button><div id="tournamentStatus" role="status" style="font-size:12px;color:#b8c8ef;margin-top:8px">Prépare un tableau de tournoi local.</div><div id="tournamentBracket" style="font-size:12px;line-height:1.6;margin-top:8px;white-space:pre-wrap;color:#d5e2ff"></div></div>
 <div id="onlineBox" style="margin-top:12px;padding:12px;border:1px solid #334b78;border-radius:12px;background:#0a1325"><strong>MULTIJOUEUR EN LIGNE · SALON</strong><div style="font-size:11px;color:#91a8db;margin:6px 0">Crée ou rejoins un salon et vois les joueurs connectés. Les déplacements de voitures et de balle ne sont pas encore synchronisés en match.</div><label for="roomCode">Code du salon</label><input id="roomCode" maxlength="12" placeholder="Ex. NEON7" style="width:100%;padding:10px;background:#111b31;color:#fff"><div style="display:flex;gap:8px;margin-top:8px"><button id="createRoom" type="button" style="margin:0;padding:10px;font-size:13px">CRÉER</button><button id="joinRoom" type="button" style="margin:0;padding:10px;font-size:13px;background:#202c45">REJOINDRE</button><button id="leaveRoom" type="button" style="margin:0;padding:10px;font-size:13px;background:#202c45">QUITTER</button></div><div id="roomStatus" role="status" aria-live="polite" style="font-size:12px;color:#b8c8ef;margin-top:8px">Connecte-toi pour utiliser les salons.</div><div id="roomPlayers" style="font-size:12px;color:#d5e2ff;margin-top:6px"></div></div><button id="showHall" type="button" style="margin-top:10px;background:#34466b">🏆 PALMARÈS & HISTORIQUE</button><button id="start">JOUER</button>
 </div></div>
@@ -134,73 +136,7 @@ function setAccountMessage(message, isError=false) {
  accountMessage.textContent = message;
  accountMessage.style.color = isError ? "#ff9b9b" : "#b8c8ef";
 }
-const garageBox = document.querySelector("#garageBox");
-const garageStatus = document.querySelector("#garageStatus");
-let walletCoins = null;
 let playerUpgrades = { engine: 0, boost: 0, handling: 0 };
-function setGarageStatus(message, isError=false) {
- garageStatus.textContent = message;
- garageStatus.style.color = isError ? "#ff9b9b" : "#b8c8ef";
-}
-function renderGarage() {
- document.querySelector("#walletCoins").textContent = walletCoins == null ? "— pièces" : walletCoins + " pièces";
- for (const type of ["engine","boost","handling"]) {
-  const level = playerUpgrades[type] || 0, cost = 100 * (level + 1);
-  document.querySelector('[data-level="'+type+'"]').textContent = "Niv. " + level + "/5";
-  document.querySelector('[data-cost="'+type+'"]').textContent = level >= 5 ? "MAX" : cost + " pièces";
-  const btn = document.querySelector('[data-upgrade="'+type+'"]');
-  btn.disabled = !activeUser || level >= 5 || walletCoins == null || walletCoins < cost;
-  btn.style.opacity = btn.disabled ? ".55" : "1";
- }
-}
-async function loadGarage() {
- if (!activeUser) {
-  walletCoins = null; playerUpgrades = { engine: 0, boost: 0, handling: 0 };
-  garageBox.style.display = "none"; renderGarage(); return;
- }
- garageBox.style.display = "block";
- setGarageStatus("Chargement du portefeuille…");
- try {
-  const [{ data: wallet, error: walletError }, { data: upgrades, error: upgradesError }] = await Promise.all([
-   supabase.from("player_wallets").select("coins").eq("user_id", activeUser.id).maybeSingle(),
-   supabase.from("player_upgrades").select("car_id,upgrade_type,level").eq("user_id", activeUser.id).eq("car_id", document.querySelector("#car").value)
-  ]);
-  if (walletError) throw walletError;
-  if (upgradesError) throw upgradesError;
-  if (!wallet) throw new Error("Portefeuille introuvable. Vérifie le script SQL Supabase.");
-  walletCoins = wallet.coins;
-  playerUpgrades = { engine: 0, boost: 0, handling: 0 };
-  for (const item of upgrades || []) playerUpgrades[item.upgrade_type] = item.level;
-  renderGarage();
-  setGarageStatus("Améliorations de " + document.querySelector("#car").selectedOptions[0].text.split(" — ")[0] + ". Choisis une amélioration à acheter.");
- } catch (e) {
-  walletCoins = null; renderGarage();
-  setGarageStatus("Garage indisponible : " + (e.message || "erreur inconnue"), true);
- }
-}
-async function buyUpgrade(type) {
- if (!activeUser) return setGarageStatus("Connecte-toi pour acheter une amélioration.", true);
- document.querySelectorAll("[data-upgrade]").forEach(button => button.disabled = true);
- setGarageStatus("Achat sécurisé en cours…");
- try {
-  const { data, error } = await supabase.rpc("buy_car_upgrade", {
-   p_car_id: document.querySelector("#car").value,
-   p_upgrade_type: type
-  });
-  if (error) throw error;
-  if (!data?.success) throw new Error("Achat non confirmé.");
-  walletCoins = data.coins; playerUpgrades[type] = data.level;
-  renderGarage();
-  setGarageStatus("Amélioration achetée ! Niveau " + data.level + " (−" + data.cost + " pièces). Effet appliqué à la voiture sélectionnée.");
- } catch (e) {
-  setGarageStatus("Achat impossible : " + (e.message || "erreur inconnue"), true);
-  await loadGarage();
- } finally { renderGarage(); }
-}
-document.querySelectorAll("[data-upgrade]").forEach(button => button.addEventListener("click", () => buyUpgrade(button.dataset.upgrade)));
-document.querySelector("#car").addEventListener("change", loadGarage);
-
-
 function setSavedTeamsStatus(message, isError=false) {
  const el = document.querySelector("#savedTeamsStatus");
  el.textContent = message;
@@ -264,7 +200,6 @@ async function renderAccount(session) {
   document.querySelector("#playerName").value = activeUser.user_metadata?.display_name || "";
   setAccountMessage("Session locale active : jeu disponible. Sauvegardes cloud indisponibles.");
   setSavedTeamsStatus("Mode invité local : sauvegardes cloud indisponibles.", true);
-  renderGarage();
   return;
  }
  document.querySelector("#accountState").textContent = activeUser ? "Connecté" : "Non connecté";
@@ -290,7 +225,6 @@ async function renderAccount(session) {
   setAccountMessage(error
    ? "Connecté, mais profil non chargé : " + error.message
    : "Connecté : " + (activeUser.email || "compte joueur") + ". Profil et réglages prêts.");
-  await loadGarage();
   try { await loadSavedTeams(); setSavedTeamsStatus("Équipes de ton compte chargées."); }
   catch (e) { setSavedTeamsStatus("Compte connecté, mais équipes non chargées : " + (e.message || "erreur"), true); }
  }
@@ -480,6 +414,7 @@ function car(team,ai,index){
  }
  const flame=new THREE.Mesh(new THREE.ConeGeometry(type==='nova'?.27:.22,type==='nova'?1.35:1.15,10),new THREE.MeshBasicMaterial({color:accent,transparent:true,opacity:.9}));
  flame.rotation.x=-Math.PI/2;flame.position.set(0,.55,-2.2);flame.visible=false;g.add(flame);
+ g.scale.setScalar(.78);
  g.userData={team,ai,index,vel:new THREE.Vector3(),yaw:team?Math.PI:0,onGround:true,jumps:0,boost:100,wheels,flame,hitCooldown:0,mass:v.mass,carType:type};
  scene.add(g);return g;
 }
@@ -875,7 +810,7 @@ function cam(dt){
  camera.position.lerp(p,1-Math.pow(.001,dt));camera.lookAt(target.x,target.y+1,target.z)
 }
 function fmt(s){s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
-function loop(){requestAnimationFrame(loop);refreshMobileUI();const dt=Math.min(clock.getDelta(),.033);if(running&&!paused){remaining-=dt;commentaryVoice(dt);document.querySelector("#timer").textContent=fmt(remaining);cars.forEach((c,i)=>i?ai(c,dt):human(c,dt));ballPhysics(dt);collisions(dt);updateWallSparks(dt);cam(dt);document.querySelector("#fill").style.width=cars[0].userData.boost+"%";document.querySelector("#fill").style.background=cars[0].userData.vel.length()>=(cfg[carType]||cfg.balanced).max*1.015?"linear-gradient(90deg,#ffe84a,#ff7a24)":"#39dfff";if(remaining<=0){running=false;if(!activeTournamentMatch){saveHallMatch({homeName:blueName,awayName:orangeName,homeScore:blue,awayScore:orange});}if(activeTournamentMatch){if(blue===orange){startTournamentShootout();}else{persistTournamentResult(blue,orange).finally(()=>{activeTournamentMatch=null;});}}playSfx("whistle");speakMatch(blue===orange?"Coup de sifflet final ! Match nul, "+blue+" partout. Quelle bataille !":blue>orange?"Coup de sifflet final ! "+blueName+" l’emporte "+blue+" à "+orange+". Victoire méritée !":"Coup de sifflet final ! "+orangeName+" l’emporte "+orange+" à "+blue+". Quelle performance !",blue===orange?"Full time! A draw at "+blue+" all. What a battle!":blue>orange?"Full time! "+blueName+" win "+blue+" to "+orange+". A deserved victory!":"Full time! "+orangeName+" win "+orange+" to "+blue+". What a performance!");const verdict=blue>orange?"VICTOIRE !":blue<orange?"DÉFAITE":"MATCH NUL";document.querySelector("#flash").innerHTML=verdict+"<br><small>FIN DU MATCH · "+blue+" — "+orange+"</small>";document.querySelector("#flash").style.display="block";matchEndTimer=setTimeout(()=>{if(running||shootout)return;document.querySelector("#flash").style.display="none";document.querySelector("#menu").style.display="flex";document.querySelector("#score").style.display="none";document.querySelector("#boost").style.display="none";document.querySelector("#help").style.display="none";document.querySelector("#pauseBtn").style.display="none";document.querySelector("#pauseMenu").style.display="none";paused=false},2200)}}renderer.render(scene,camera)}
+function loop(){requestAnimationFrame(loop);refreshMobileUI();const dt=Math.min(clock.getDelta(),.033);if(running&&!paused){remaining-=dt;commentaryVoice(dt);document.querySelector("#timer").textContent=fmt(remaining);cars.forEach((c,i)=>i?ai(c,dt):human(c,dt));ballPhysics(dt);collisions(dt);updateWallSparks(dt);cam(dt);document.querySelector("#fill").style.width=cars[0].userData.boost+"%";document.querySelector("#fill").style.background=cars[0].userData.vel.length()>=(cfg[carType]||cfg.balanced).max*1.015?"linear-gradient(90deg,#ffe84a,#ff7a24)":"#39dfff";if(remaining<=0){running=false;if(!activeTournamentMatch){saveHallMatch({homeName:blueName,awayName:orangeName,homeScore:blue,awayScore:orange});awardDivisionResult(blue,orange);}if(activeTournamentMatch){if(blue===orange){startTournamentShootout();}else{persistTournamentResult(blue,orange).finally(()=>{activeTournamentMatch=null;});}}playSfx("whistle");stopStadiumAmbience();speakMatch(blue===orange?"Coup de sifflet final ! Match nul, "+blue+" partout. Quelle bataille !":blue>orange?"Coup de sifflet final ! "+blueName+" l’emporte "+blue+" à "+orange+". Victoire méritée !":"Coup de sifflet final ! "+orangeName+" l’emporte "+orange+" à "+blue+". Quelle performance !",blue===orange?"Full time! A draw at "+blue+" all. What a battle!":blue>orange?"Full time! "+blueName+" win "+blue+" to "+orange+". A deserved victory!":"Full time! "+orangeName+" win "+orange+" to "+blue+". What a performance!");const verdict=blue>orange?"VICTOIRE !":blue<orange?"DÉFAITE":"MATCH NUL";document.querySelector("#flash").innerHTML=verdict+"<br><small>FIN DU MATCH · "+blue+" — "+orange+"</small>";document.querySelector("#flash").style.display="block";matchEndTimer=setTimeout(()=>{if(running||shootout)return;document.querySelector("#flash").style.display="none";document.querySelector("#menu").style.display="flex";document.querySelector("#score").style.display="none";document.querySelector("#boost").style.display="none";document.querySelector("#help").style.display="none";document.querySelector("#pauseBtn").style.display="none";document.querySelector("#pauseMenu").style.display="none";paused=false},2200)}}renderer.render(scene,camera)}
 function applySky(){
  if(!scene)return;
  const sky={night:{bg:0x050914,fog:0x050914},sunset:{bg:0x3b1837,fog:0x3b1837},day:{bg:0x73b8e8,fog:0x73b8e8}}[skyType]||{bg:0x050914,fog:0x050914};
@@ -920,6 +855,15 @@ document.querySelector("#createRoom").addEventListener("click",()=>connectRoom(t
 document.querySelector("#joinRoom").addEventListener("click",()=>connectRoom(false));
 document.querySelector("#leaveRoom").addEventListener("click",async()=>{if(lobbyChannel){await supabase.removeChannel(lobbyChannel);lobbyChannel=null;}document.querySelector("#roomPlayers").textContent="";setRoomStatus("Tu as quitté le salon.");});
 
+
+const DIVISION_KEY="neonCarballDivision_v1";
+const DIVISIONS=[{name:"BRONZE I",color:"#d79a69",icon:"Ⅰ"},{name:"BRONZE II",color:"#d79a69",icon:"Ⅱ"},{name:"BRONZE III",color:"#d79a69",icon:"Ⅲ"},{name:"ARGENT I",color:"#cbd8e8",icon:"Ⅰ"},{name:"ARGENT II",color:"#cbd8e8",icon:"Ⅱ"},{name:"ARGENT III",color:"#cbd8e8",icon:"Ⅲ"},{name:"OR I",color:"#ffd65a",icon:"Ⅰ"},{name:"OR II",color:"#ffd65a",icon:"Ⅱ"},{name:"OR III",color:"#ffd65a",icon:"Ⅲ"},{name:"CHAMPION",color:"#a77bff",icon:"★"}];
+function readDivision(){try{const v=JSON.parse(localStorage.getItem(DIVISION_KEY)||"{}");return{tier:Math.max(0,Math.min(9,Number(v.tier)||0)),points:Math.max(0,Math.min(100,Number(v.points)||0)),wins:Number(v.wins)||0,draws:Number(v.draws)||0,losses:Number(v.losses)||0,played:Number(v.played)||0};}catch(e){return{tier:0,points:0,wins:0,draws:0,losses:0,played:0};}}
+function writeDivision(v){try{localStorage.setItem(DIVISION_KEY,JSON.stringify(v));}catch(e){console.warn("Division locale indisponible",e);}}
+function renderDivision(message){const d=readDivision(),rank=DIVISIONS[d.tier];document.querySelector("#divisionRank").textContent=rank.name;document.querySelector("#divisionRank").style.color=rank.color;document.querySelector("#divisionEmblem").textContent=rank.icon;document.querySelector("#divisionEmblem").style.borderColor=rank.color;document.querySelector("#divisionEmblem").style.color=rank.color;document.querySelector("#divisionPoints").textContent=d.points+" / 100 points";document.querySelector("#divisionProgress").style.width=d.points+"%";document.querySelector("#divisionStats").textContent=d.wins+" victoire(s) · "+d.draws+" nul(s) · "+d.losses+" défaite(s) · "+d.played+" match(s)";if(message)document.querySelector("#divisionMessage").textContent=message;}
+function awardDivisionResult(home,away){if(document.querySelector("#gameMode").value!=="division")return;const d=readDivision();d.played++;let delta=0,message="";if(home>away){d.wins++;delta=25;message="Victoire classée : +25 points.";}else if(home===away){d.draws++;delta=8;message="Match nul classé : +8 points.";}else{d.losses++;delta=-12;message="Défaite classée : −12 points.";}d.points+=delta;if(d.points>=100&&d.tier<DIVISIONS.length-1){d.points-=100;d.tier++;message+=" Promotion ! Nouvelle division : "+DIVISIONS[d.tier].name+".";}if(d.points<0&&d.tier>0){d.tier--;d.points=88;message+=" Relégation en "+DIVISIONS[d.tier].name+".";}else if(d.points<0)d.points=0;writeDivision(d);renderDivision(message);}
+document.querySelector("#gameMode").addEventListener("change",e=>{document.querySelector("#start").textContent=e.target.value==="division"?"LANCER LE MATCH CLASSÉ":"JOUER";renderDivision();});
+renderDivision();
 const HALL_STORAGE_KEY="neonCarballHall_v1";
 function readHall(){
  try{const value=JSON.parse(localStorage.getItem(HALL_STORAGE_KEY)||"{}");return{matches:Array.isArray(value.matches)?value.matches:[],wins:Array.isArray(value.wins)?value.wins:[]};}
@@ -1022,6 +966,9 @@ document.querySelector("#loadNextTournamentMatch").addEventListener("click",asyn
 let audioCtx=null,soundEnabled=true;
 function audioReady(){if(!soundEnabled)return null;try{const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return null;if(!audioCtx)audioCtx=new Ctx();if(audioCtx.state==="suspended")audioCtx.resume();return audioCtx;}catch(e){return null;}}
 function tone(freq,duration,type="sine",gain=.1,when=0,slide=0){const ctx=audioReady();if(!ctx)return;const osc=ctx.createOscillator(),vol=ctx.createGain(),t=ctx.currentTime+when;osc.type=type;osc.frequency.setValueAtTime(freq,t);if(slide)osc.frequency.exponentialRampToValueAtTime(Math.max(30,freq+slide),t+duration);vol.gain.setValueAtTime(.0001,t);vol.gain.exponentialRampToValueAtTime(gain,t+.012);vol.gain.exponentialRampToValueAtTime(.0001,t+duration);osc.connect(vol);vol.connect(ctx.destination);osc.start(t);osc.stop(t+duration+.03);}
+let crowdNoise=null,crowdGain=null,stadiumHum=null;
+function startStadiumAmbience(){if(!soundEnabled)return;const ctx=audioReady();if(!ctx||crowdNoise)return;const buffer=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*.22;crowdNoise=ctx.createBufferSource();crowdNoise.buffer=buffer;crowdNoise.loop=true;const filter=ctx.createBiquadFilter();filter.type="lowpass";filter.frequency.value=520;crowdGain=ctx.createGain();crowdGain.gain.value=.045;crowdNoise.connect(filter);filter.connect(crowdGain);crowdGain.connect(ctx.destination);crowdNoise.start();stadiumHum=ctx.createOscillator();const humGain=ctx.createGain();stadiumHum.type="sine";stadiumHum.frequency.value=48;humGain.gain.value=.012;stadiumHum.connect(humGain);humGain.connect(ctx.destination);stadiumHum.start();}
+function stopStadiumAmbience(){try{if(crowdNoise){crowdNoise.stop();crowdNoise.disconnect();crowdNoise=null;}if(stadiumHum){stadiumHum.stop();stadiumHum.disconnect();stadiumHum=null;}}catch(e){}crowdGain=null;}
 function playSfx(kind){if(!soundEnabled)return;if(kind==="hit"){tone(190,.09,"square",.12,0,-95);tone(760,.12,"triangle",.055,.015,-420);}else if(kind==="wall"){tone(115,.1,"sawtooth",.07,0,-55);tone(480,.07,"triangle",.035,.025,-220);}else if(kind==="whistle"){tone(1450,.22,"sine",.09,0,180);tone(1780,.2,"sine",.07,.2,-160);}else if(kind==="goal"){tone(95,.42,"sawtooth",.16,0,-65);tone(520,.34,"triangle",.09,.04,620);tone(880,.3,"sine",.07,.12,180);}}
 function goalBurst(){if(!scene||!ball)return;const origin=ball.mesh.position.clone();for(let i=0;i<32;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.05,6,6),new THREE.MeshBasicMaterial({color:[0x42eaff,0xff4fe1,0xffe45c,0x7cff9b][i%4],transparent:true,opacity:1}));m.position.copy(origin);scene.add(m);const v=new THREE.Vector3((Math.random()-.5)*18,Math.random()*12,(Math.random()-.5)*18),born=performance.now();const tick=()=>{const age=(performance.now()-born)/620;if(age>=1){scene.remove(m);m.geometry.dispose();m.material.dispose();return;}m.position.addScaledVector(v,.016);v.y-=.22;m.material.opacity=1-age;requestAnimationFrame(tick);};tick();}}
 let shootout=null,shootoutChargeTimer=null,shootoutResolveTimer=null,matchEndTimer=null;
@@ -1187,15 +1134,15 @@ document.querySelector("#saveTournamentBtn").addEventListener("click", async () 
 
 document.querySelector("#resumeBtn").onclick=()=>togglePause(false);
 document.querySelector("#pauseBtn").onclick=()=>togglePause();
-document.querySelector("#menuBtn").onclick=()=>{clearTimeout(matchEndTimer);if(shootout){shootout.closed=true;shootout=null;clearInterval(shootoutChargeTimer);clearTimeout(shootoutResolveTimer);document.querySelector("#shootoutPanel").style.display="none";document.querySelectorAll(".shootoutChoice").forEach(b=>b.disabled=false);}paused=false;running=false;document.querySelector("#pauseMenu").style.display="none";document.querySelector("#menu").style.display="flex";document.querySelector("#score").style.display="none";document.querySelector("#boost").style.display="none";document.querySelector("#help").style.display="none";document.querySelector("#pauseBtn").style.display="none";refreshMobileUI()};
+document.querySelector("#menuBtn").onclick=()=>{clearTimeout(matchEndTimer);if(shootout){shootout.closed=true;shootout=null;clearInterval(shootoutChargeTimer);clearTimeout(shootoutResolveTimer);document.querySelector("#shootoutPanel").style.display="none";document.querySelectorAll(".shootoutChoice").forEach(b=>b.disabled=false);}stopStadiumAmbience();paused=false;running=false;document.querySelector("#pauseMenu").style.display="none";document.querySelector("#menu").style.display="flex";document.querySelector("#score").style.display="none";document.querySelector("#boost").style.display="none";document.querySelector("#help").style.display="none";document.querySelector("#pauseBtn").style.display="none";refreshMobileUI()};
 document.querySelector("#start").onclick=()=>{
  clearTimeout(matchEndTimer);if(shootout){shootout.closed=true;shootout=null;clearInterval(shootoutChargeTimer);clearTimeout(shootoutResolveTimer);document.querySelector("#shootoutPanel").style.display="none";document.querySelectorAll(".shootoutChoice").forEach(b=>b.disabled=false);}
  if(activeTournamentMatch&&!activeUser){document.querySelector("#tournamentStatus").textContent="Reconnecte-toi avant de jouer ce match de tournoi.";return;}
  blueName=document.querySelector("#blueTeamName").value.trim()||"NEON BLUE";orangeName=document.querySelector("#orangeTeamName").value.trim()||"TURBO ORANGE";blueColor=new THREE.Color(document.querySelector("#blueTeamColor").value).getHex();orangeColor=new THREE.Color(document.querySelector("#orangeTeamColor").value).getHex();perTeam=+document.querySelector("#teams").value;diff=document.querySelector("#diff").value;remaining=+document.querySelector("#duration").value;stadiumType=document.querySelector("#stadium").value;skyType=document.querySelector("#sky").value;applySky();if(matchMedia("(pointer: coarse)").matches&&screen.orientation&&screen.orientation.lock){screen.orientation.lock("landscape").catch(()=>{});}
  blue=orange=0;document.querySelector("#b").textContent=0;document.querySelector("#o").textContent=0;document.querySelector("#menu").style.display="none";document.querySelector("#score").style.display="block";document.querySelector("#boost").style.display="block";document.querySelector("#help").style.display="block";document.querySelector("#pauseBtn").style.display="block";document.querySelector("#pauseMenu").style.display="none";paused=false;
- [...scene.children].forEach(o=>scene.remove(o));cars=[];arena();makeBall();for(let t=0;t<2;t++)for(let i=0;i<perTeam;i++)cars.push(car(t,!(t==0&&i==0),i));resetBall();running=true;matchStartVoice();refreshMobileUI()
+ [...scene.children].forEach(o=>scene.remove(o));cars=[];arena();makeBall();for(let t=0;t<2;t++)for(let i=0;i<perTeam;i++)cars.push(car(t,!(t==0&&i==0),i));resetBall();running=true;matchStartVoice();startStadiumAmbience();refreshMobileUI()
 };
-document.querySelector("#soundToggle").addEventListener("click",()=>{soundEnabled=!soundEnabled;if(soundEnabled)audioReady();document.querySelector("#soundToggle").textContent=soundEnabled?"♪ SON":"♪ MUET";document.querySelector("#soundToggle").setAttribute("aria-pressed",String(!soundEnabled));});
+document.querySelector("#soundToggle").addEventListener("click",()=>{soundEnabled=!soundEnabled;if(soundEnabled)audioReady();document.querySelector("#soundToggle").textContent=soundEnabled?"♪ SON":"♪ MUET";if(soundEnabled&&running)startStadiumAmbience();else stopStadiumAmbience();document.querySelector("#soundToggle").setAttribute("aria-pressed",String(!soundEnabled));});
 init();
 </script>
 </body>
