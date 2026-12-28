@@ -88,15 +88,13 @@ button:hover{background:#4387ff}
 <label>Équipes</label>
 <select id="teams"><option value="1">1 vs 1</option><option value="2">2 vs 2</option><option value="3">3 vs 3</option></select>
 <label>Difficulté</label>
-<select id="diff"><option value="easy">Facile</option><option value="normal" selected>Normal</option><option value="hard">Difficile</option></select>
+<select id="diff"><option value="easy">Débutant</option><option value="normal" selected>Intermédiaire</option><option value="hard">Pro</option></select>
 <label>Durée</label>
 <select id="duration"><option value="180">3 minutes</option><option value="300" selected>5 minutes</option><option value="600">10 minutes</option></select>
 <div id="accountBox" style="margin-top:16px;padding:12px;border:1px solid #334b78;border-radius:12px;background:#0a1325">
 <div style="font-weight:800;margin-bottom:8px">COMPTE JOUEUR <span id="accountState" style="font-size:12px;color:#91a8db;font-weight:400">Non connecté</span></div>
 <label for="playerName" style="margin:6px 0 4px">Pseudo</label><input id="playerName" type="text" maxlength="24" autocomplete="nickname" placeholder="Ton pseudo" style="width:100%;padding:10px;border-radius:9px;border:1px solid #435a8c;background:#111b31;color:#fff">
-<label for="playerEmail" style="margin:8px 0 4px">E-mail</label><input id="playerEmail" type="email" autocomplete="email" placeholder="joueur@exemple.com" style="width:100%;padding:10px;border-radius:9px;border:1px solid #435a8c;background:#111b31;color:#fff">
-<label for="playerPassword" style="margin:8px 0 4px">Mot de passe</label><input id="playerPassword" type="password" minlength="6" autocomplete="current-password" placeholder="6 caractères minimum" style="width:100%;padding:10px;border-radius:9px;border:1px solid #435a8c;background:#111b31;color:#fff">
-<div style="display:flex;gap:8px;margin-top:8px"><button id="signUpBtn" type="button" style="margin:0;padding:10px;font-size:13px">CRÉER UN COMPTE</button><button id="signInBtn" type="button" style="margin:0;padding:10px;font-size:13px;background:#202c45;border:1px solid #52648a">CONNEXION</button></div>
+<div style="font-size:12px;color:#91a8db;margin:4px 0 8px">Choisis un pseudo pour créer une session joueur sans e-mail ni mot de passe.</div><button id="signInBtn" type="button" style="margin:0;padding:10px;font-size:13px">CONTINUER AVEC CE PSEUDO</button>
 <button id="saveProfileBtn" type="button" style="display:none;margin-top:8px;padding:9px;font-size:13px;background:#176b62">SAUVEGARDER LE PSEUDO</button>
 <button id="signOutBtn" type="button" style="display:none;margin-top:8px;padding:9px;font-size:13px;background:#202c45">SE DÉCONNECTER</button>
 <div id="accountMessage" role="status" aria-live="polite" style="font-size:12px;color:#b8c8ef;margin-top:8px;line-height:1.4">Connecte-toi pour préparer la sauvegarde de ta progression.</div></div>
@@ -114,7 +112,7 @@ button:hover{background:#4387ff}
 <div id="tournamentBox" style="margin-top:12px;padding:12px;border:1px solid #334b78;border-radius:12px;background:#0a1325"><strong>MODE TOURNOI</strong><label for="tournamentSize">Format</label><select id="tournamentSize"><option value="4">4 équipes · demi-finales</option><option value="8">8 équipes · quarts de finale</option></select><label for="tournamentNames">Noms des équipes (une par ligne)</label><textarea id="tournamentNames" rows="4" style="width:100%;resize:vertical;padding:10px;background:#111b31;color:#fff" placeholder="NEON BLUE&#10;TURBO ORANGE&#10;ASTRAL FC&#10;NOVA UNITED"></textarea><button id="makeTournament" type="button" style="margin-top:8px;padding:10px">GÉNÉRER LE TABLEAU</button><button id="saveTournamentBtn" type="button" style="margin-top:8px;padding:10px;background:#176b62">SAUVEGARDER LE TOURNOI</button><label for="savedTournamentSelect">Tournoi sauvegardé</label><select id="savedTournamentSelect" style="width:100%;padding:10px;background:#111b31;color:#fff"><option value="">Choisis un tournoi</option></select><button id="loadNextTournamentMatch" type="button" style="margin-top:8px;padding:10px;background:#24558a">CHARGER LE PROCHAIN MATCH</button><button id="showTournamentBracket" type="button" style="margin-top:8px;padding:10px;background:#34466b">AFFICHER LE TABLEAU</button><div id="tournamentStatus" role="status" style="font-size:12px;color:#b8c8ef;margin-top:8px">Prépare un tableau de tournoi local.</div><div id="tournamentBracket" style="font-size:12px;line-height:1.6;margin-top:8px;white-space:pre-wrap;color:#d5e2ff"></div></div>
 <div id="onlineBox" style="margin-top:12px;padding:12px;border:1px solid #334b78;border-radius:12px;background:#0a1325"><strong>MULTIJOUEUR EN LIGNE · SALON</strong><div style="font-size:11px;color:#91a8db;margin:6px 0">Crée ou rejoins un salon et vois les joueurs connectés. Les déplacements de voitures et de balle ne sont pas encore synchronisés en match.</div><label for="roomCode">Code du salon</label><input id="roomCode" maxlength="12" placeholder="Ex. NEON7" style="width:100%;padding:10px;background:#111b31;color:#fff"><div style="display:flex;gap:8px;margin-top:8px"><button id="createRoom" type="button" style="margin:0;padding:10px;font-size:13px">CRÉER</button><button id="joinRoom" type="button" style="margin:0;padding:10px;font-size:13px;background:#202c45">REJOINDRE</button><button id="leaveRoom" type="button" style="margin:0;padding:10px;font-size:13px;background:#202c45">QUITTER</button></div><div id="roomStatus" role="status" aria-live="polite" style="font-size:12px;color:#b8c8ef;margin-top:8px">Connecte-toi pour utiliser les salons.</div><div id="roomPlayers" style="font-size:12px;color:#d5e2ff;margin-top:6px"></div></div><button id="showHall" type="button" style="margin-top:10px;background:#34466b">🏆 PALMARÈS & HISTORIQUE</button><button id="start">JOUER</button>
 </div></div>
-<div id="score" class="ui" style="display:none"><span id="b">0</span> — <span id="o">0</span><div id="timer">5:00</div></div><button id="pauseBtn" style="display:none" aria-label="Mettre le match en pause">Ⅱ PAUSE</button><div id="pauseMenu"><div class="pause-panel"><h2>PAUSE</h2><p>Le match est suspendu.</p><button id="resumeBtn">REPRENDRE</button><button id="menuBtn">RETOUR AU MENU</button></div></div>
+<button id="soundToggle" type="button" aria-label="Couper ou activer le son" aria-pressed="false" style="position:fixed;z-index:25;top:16px;left:16px;width:auto;margin:0;padding:7px 10px;font-size:12px;background:#101b32;border:1px solid #7188ba">♪ SON</button><div id="score" class="ui" style="display:none"><span id="b">0</span> — <span id="o">0</span><div id="timer">5:00</div></div><button id="pauseBtn" style="display:none" aria-label="Mettre le match en pause">Ⅱ PAUSE</button><div id="pauseMenu"><div class="pause-panel"><h2>PAUSE</h2><p>Le match est suspendu.</p><button id="resumeBtn">REPRENDRE</button><button id="menuBtn">RETOUR AU MENU</button></div></div>
 <div id="boost" class="ui"><div id="fill"></div></div>
 <div id="help" class="ui">ZQSD / WASD : conduire · ESPACE : boost · SHIFT : saut/double saut · C : caméra ballon · R : reset</div><div id="mobileControls"><div id="touchDrive" class="touch-cluster"><button class="touch-btn" data-key="a">◀</button><div style="display:flex;flex-direction:column;gap:8px"><button class="touch-btn" data-key="w">▲</button><button class="touch-btn" data-key="s">▼</button></div><button class="touch-btn" data-key="d">▶</button></div><div id="touchActions" class="touch-cluster"><button class="touch-btn action" data-action="boost">BOOST</button><button class="touch-btn action" data-action="jump">SAUT</button><button class="touch-btn action" data-action="camera">CAM</button><button class="touch-btn action" data-action="pause">PAUSE</button><button class="touch-btn action" data-action="reset">RESET</button></div></div><div id="landscapeNotice"><div class="inner"><div class="rotate">📱 ↻</div>Tourne ton téléphone en mode paysage pour jouer à NEON CARBALL.</div></div>
 <div id="shootoutPanel" style="display:none;position:fixed;z-index:60;inset:0;background:rgba(3,7,18,.94);align-items:center;justify-content:center;padding:18px"><div style="width:min(440px,100%);background:#101d34;border:1px solid #4776b8;border-radius:16px;padding:22px;text-align:center;box-shadow:0 15px 50px #000a"><h2 style="margin:0 0 8px;color:#8bd4ff">SÉANCE DE TIRS AU BUT</h2><p id="shootoutInfo">Choisis la direction de ton tir.</p><div id="shootoutScore" style="font-size:24px;font-weight:900;margin:14px">0 — 0</div><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="shootoutChoice" data-shot="left">GAUCHE</button><button class="shootoutChoice" data-shot="center">CENTRE</button><button class="shootoutChoice" data-shot="right">DROITE</button></div><div id="shootoutScene" class="shootout-scene"><div class="shootout-goal"></div><div id="shootoutKeeper" class="shootout-keeper">🧤</div><div id="shootoutBall" class="shootout-ball">⚽</div><div id="shootoutImpact" class="shootout-impact"></div></div><div class="shootout-power"><div id="shootoutPowerFill"></div></div><small id="shootoutPowerLabel" style="color:#9eb4df">PUISSANCE · PRÊT</small><p id="shootoutFeedback" style="min-height:30px;color:#b8c8ef;font-weight:900"></p></div></div>
@@ -259,7 +257,6 @@ async function saveCustomTeams() {
 async function renderAccount(session) {
  activeUser = session?.user || null;
  document.querySelector("#accountState").textContent = activeUser ? "Connecté" : "Non connecté";
- document.querySelector("#signUpBtn").style.display = activeUser ? "none" : "block";
  document.querySelector("#signInBtn").style.display = activeUser ? "none" : "block";
  document.querySelector("#signOutBtn").style.display = activeUser ? "block" : "none";
  document.querySelector("#saveProfileBtn").style.display = activeUser ? "block" : "none";
@@ -288,28 +285,7 @@ async function renderAccount(session) {
  }
 }
 document.querySelector("#saveTeamsBtn").addEventListener("click", saveCustomTeams);
-document.querySelector("#signUpBtn").addEventListener("click", async () => {
- const email = document.querySelector("#playerEmail").value.trim();
- const password = document.querySelector("#playerPassword").value;
- const display_name = document.querySelector("#playerName").value.trim() || "Joueur";
- if (!email || password.length < 6) return setAccountMessage("Saisis un e-mail valide et un mot de passe d’au moins 6 caractères.", true);
- const button = document.querySelector("#signUpBtn"); button.disabled = true; setAccountMessage("Création du compte en cours…");
- try {
-  const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { display_name } } });
-  if (error) throw error;
-  if (data.session) { renderAccount(data.session); setAccountMessage("Compte créé et connecté !"); }
-  else setAccountMessage("Inscription envoyée. Vérifie ta boîte e-mail pour confirmer ton compte, puis connecte-toi.");
- } catch (e) { setAccountMessage(e.message || "Impossible de créer le compte.", true); }
- finally { button.disabled = false; }
-});
-document.querySelector("#signInBtn").addEventListener("click", async () => {
- const email = document.querySelector("#playerEmail").value.trim(), password = document.querySelector("#playerPassword").value;
- if (!email || !password) return setAccountMessage("Saisis ton e-mail et ton mot de passe.", true);
- const button = document.querySelector("#signInBtn"); button.disabled = true; setAccountMessage("Connexion en cours…");
- try { const { data, error } = await supabase.auth.signInWithPassword({ email, password }); if (error) throw error; renderAccount(data.session); }
- catch (e) { setAccountMessage(e.message || "Connexion impossible.", true); }
- finally { button.disabled = false; }
-});
+document.querySelector("#signInBtn").addEventListener("click",async()=>{const display_name=document.querySelector("#playerName").value.trim();if(!display_name)return setAccountMessage("Choisis d’abord ton pseudo.",true);const button=document.querySelector("#signInBtn");button.disabled=true;setAccountMessage("Création de ta session joueur…");try{const {data,error}=await supabase.auth.signInAnonymously({options:{data:{display_name}}});if(error)throw error;await renderAccount(data.session);setAccountMessage("Bienvenue "+display_name+" ! Session joueur active.");}catch(e){setAccountMessage("Connexion invité impossible : "+(e.message||"erreur")+". Vérifie que l’authentification anonyme est activée dans Supabase.",true);}finally{button.disabled=false;}});
 document.querySelector("#saveProfileBtn").addEventListener("click", async () => {
  if (!activeUser) return setAccountMessage("Connecte-toi pour sauvegarder ton profil.", true);
  const display_name = document.querySelector("#playerName").value.trim();
@@ -355,7 +331,7 @@ function speakMatch(fr,en,forceLang){
   synth.speak(u);lastEventVoice=performance.now();
  }catch(e){}
 }
-function matchStartVoice(){commentaryClock=0;lastCommentary=0;lastHeightState=false;lastPressureState=0;lastBallSpeed=0;lastCounterPressure=0;lastFinalCall=false;lastNearMiss=0;speakMatch("C'est parti pour NEON CARBALL ! Les deux équipes sont en place, le coup d'envoi est donné !","And we're off in NEON CARBALL! Both teams are ready and the kickoff is underway!","fr");}
+function matchStartVoice(){playSfx("whistle");commentaryClock=0;lastCommentary=0;lastHeightState=false;lastPressureState=0;lastBallSpeed=0;lastCounterPressure=0;lastFinalCall=false;lastNearMiss=0;speakMatch("C'est parti pour NEON CARBALL ! Les deux équipes sont en place, le coup d'envoi est donné !","And we're off in NEON CARBALL! Both teams are ready and the kickoff is underway!","fr");}
 function commentaryVoice(dt){
  if(!ball||!running)return;
  commentaryClock+=dt;
@@ -696,7 +672,7 @@ function drive(c,th,st,boost,dt){
  d.vel.addScaledVector(f,th*p.acc*dt);d.vel.addScaledVector(r,-ss*Math.min(1,10.5*dt));
  if(Math.abs(th)<.05)d.vel.multiplyScalar(Math.pow(.985,dt*60));
  const limit=p.max+(boost?9:0);if(d.vel.length()>limit)d.vel.setLength(limit);
- const turnFactor=.42+Math.min(speed/p.max,1)*.72;d.yaw+=st*(p.turn+speed*.045)*turnFactor*dt;c.rotation.y=d.yaw;
+ const turnFactor=.42+Math.min(speed/p.max,1)*.72+(diff==="hard"&&d.ai?.12:0);d.yaw+=st*(p.turn+speed*.045)*turnFactor*dt;c.rotation.y=d.yaw;
  const boostLevel=up.boost||0;
  if(boost&&d.boost>0&&th>0){d.vel.addScaledVector(f,42*(1+boostLevel*.12)*dt);d.boost=Math.max(0,d.boost-34*(1-boostLevel*.06)*dt);d.flame.visible=true;d.flame.scale.setScalar(.8+Math.random()*.5);const topSpeed=d.vel.length()>=p.max*1.015;d.flame.material.color.setHex(topSpeed?0xffe84a:0x39eaff);d.flame.material.opacity=topSpeed?1:.88}else{d.boost=Math.min(100,d.boost+10*dt);d.flame.visible=false;d.flame.material.color.setHex(0x39eaff)}
  d.vel.y-=22*dt;c.position.addScaledVector(d.vel,dt);
@@ -715,9 +691,9 @@ function ai(c,dt){
  const d=c.userData,bp=ball.mesh.position;
  const attackDir=d.team===0?1:-1;
  const level=diff==="easy"?0:diff==="hard"?2:1;
- const skill=level===0 ? .78 : level===2 ? 1.12 : .96;
+ const skill=level===0 ? .72 : level===2 ? 1.2 : .96;
  // Predict the ball's near-future position to intercept its movement.
- const lead=level===0 ? .12 : level===2 ? .48 : .28;
+ const lead=level===0 ? .10 : level===2 ? .68 : .28;
  const px=Math.max(-18,Math.min(18,bp.x+ball.vel.x*lead));
  const pz=Math.max(-16.5,Math.min(16.5,bp.z+ball.vel.z*lead));
  const teammates=cars.filter(x=>x.userData.team===d.team);
@@ -777,8 +753,8 @@ function ballPhysics(dt){
  }
  // Side walls absorb a little energy; clamping prevents tunnelling at speed.
  const wallX=23.4;
- if(p.x>wallX){p.x=wallX;if(v.x>0)v.x=-v.x*.9;spawnWallSparks(p.x,.45,p.z,-1,0);v.z*=.985}
- else if(p.x< -wallX){p.x=-wallX;if(v.x<0)v.x=-v.x*.9;spawnWallSparks(p.x,.45,p.z,1,0);v.z*=.985}
+ if(p.x>wallX){p.x=wallX;if(v.x>0)v.x=-v.x*.9;spawnWallSparks(p.x,.45,p.z,-1,0);playSfx("wall");v.z*=.985}
+ else if(p.x< -wallX){p.x=-wallX;if(v.x<0)v.x=-v.x*.9;spawnWallSparks(p.x,.45,p.z,1,0);playSfx("wall");v.z*=.985}
  const inGoal=Math.abs(p.x)<3.5&&p.y<3.15;
  // Goal-mouth opening: score only after the ball fully crosses the line.
  if(p.z>18.8){
@@ -820,15 +796,16 @@ function collisions(dt){
    const side=d.vel.x*(-nz)+d.vel.z*nx;
    v.x+=(-nz)*side*.035;v.z+=nx*side*.035;
    const maxSpeed=34;if(v.length()>maxSpeed)v.setLength(maxSpeed);
+   playSfx("hit");
    if(c===cars[0]&&performance.now()-lastCarVoice>6500){lastCarVoice=performance.now();speakMatch("Contact avec le ballon ! Continue la pression !","Contact on the ball! Keep the pressure on!");}
    d.hitCooldown=.12;
   }
  });
 }
 function score(team){
- if(performance.now()-lastGoal<1200)return;lastGoal=performance.now();team?orange++:blue++;document.querySelector("#b").textContent=blue;document.querySelector("#o").textContent=orange;drawStadiumScores();
+ if(!running||performance.now()-lastGoal<1200)return;lastGoal=performance.now();team?orange++:blue++;document.querySelector("#b").textContent=blue;document.querySelector("#o").textContent=orange;drawStadiumScores();
  speakMatch(team?"BUUUT ! "+orangeName+" marque ! Quelle finition !":"BUUUT ! "+blueName+" trouve le chemin des filets ! Magnifique !",team?"GOAL! "+orangeName+" find the net! What a finish!":"GOAL! "+blueName+" hit the back of the net! Brilliant!");
- const f=document.querySelector("#flash");f.textContent="BUT !";f.style.display="block";setTimeout(()=>{f.style.display="none";resetBall()},800)
+ goalBurst();playSfx("goal");const f=document.querySelector("#flash");f.textContent="BUT !";f.style.display="block";setTimeout(()=>{f.style.display="none";resetBall()},800)
 }
 function cam(dt){
  const h=cars[0],d=h.userData,f=new THREE.Vector3(Math.sin(d.yaw),0,Math.cos(d.yaw)),target=ballCam?ball.mesh.position:h.position;
@@ -836,7 +813,7 @@ function cam(dt){
  camera.position.lerp(p,1-Math.pow(.001,dt));camera.lookAt(target.x,target.y+1,target.z)
 }
 function fmt(s){s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
-function loop(){requestAnimationFrame(loop);refreshMobileUI();const dt=Math.min(clock.getDelta(),.033);if(running&&!paused){remaining-=dt;commentaryVoice(dt);document.querySelector("#timer").textContent=fmt(remaining);cars.forEach((c,i)=>i?ai(c,dt):human(c,dt));ballPhysics(dt);collisions(dt);updateWallSparks(dt);cam(dt);document.querySelector("#fill").style.width=cars[0].userData.boost+"%";document.querySelector("#fill").style.background=cars[0].userData.vel.length()>=(cfg[carType]||cfg.balanced).max*1.015?"linear-gradient(90deg,#ffe84a,#ff7a24)":"#39dfff";if(remaining<=0){running=false;if(!activeTournamentMatch){saveHallMatch({homeName:blueName,awayName:orangeName,homeScore:blue,awayScore:orange});}if(activeTournamentMatch){if(blue===orange){startTournamentShootout();}else{persistTournamentResult(blue,orange).finally(()=>{activeTournamentMatch=null;});}}speakMatch(blue===orange?"Coup de sifflet final ! Match nul, "+blue+" partout. Quelle bataille !":blue>orange?"Coup de sifflet final ! "+blueName+" l’emporte "+blue+" à "+orange+". Victoire méritée !":"Coup de sifflet final ! "+orangeName+" l’emporte "+orange+" à "+blue+". Quelle performance !",blue===orange?"Full time! A draw at "+blue+" all. What a battle!":blue>orange?"Full time! "+blueName+" win "+blue+" to "+orange+". A deserved victory!":"Full time! "+orangeName+" win "+orange+" to "+blue+". What a performance!");const verdict=blue>orange?"VICTOIRE !":blue<orange?"DÉFAITE":"MATCH NUL";document.querySelector("#flash").innerHTML=verdict+"<br><small>FIN DU MATCH · "+blue+" — "+orange+"</small>";document.querySelector("#flash").style.display="block";setTimeout(()=>{document.querySelector("#flash").style.display="none";document.querySelector("#menu").style.display="flex";document.querySelector("#score").style.display="none";document.querySelector("#boost").style.display="none";document.querySelector("#help").style.display="none";document.querySelector("#pauseBtn").style.display="none";document.querySelector("#pauseMenu").style.display="none";paused=false},2200)}}renderer.render(scene,camera)}
+function loop(){requestAnimationFrame(loop);refreshMobileUI();const dt=Math.min(clock.getDelta(),.033);if(running&&!paused){remaining-=dt;commentaryVoice(dt);document.querySelector("#timer").textContent=fmt(remaining);cars.forEach((c,i)=>i?ai(c,dt):human(c,dt));ballPhysics(dt);collisions(dt);updateWallSparks(dt);cam(dt);document.querySelector("#fill").style.width=cars[0].userData.boost+"%";document.querySelector("#fill").style.background=cars[0].userData.vel.length()>=(cfg[carType]||cfg.balanced).max*1.015?"linear-gradient(90deg,#ffe84a,#ff7a24)":"#39dfff";if(remaining<=0){running=false;if(!activeTournamentMatch){saveHallMatch({homeName:blueName,awayName:orangeName,homeScore:blue,awayScore:orange});}if(activeTournamentMatch){if(blue===orange){startTournamentShootout();}else{persistTournamentResult(blue,orange).finally(()=>{activeTournamentMatch=null;});}}playSfx("whistle");speakMatch(blue===orange?"Coup de sifflet final ! Match nul, "+blue+" partout. Quelle bataille !":blue>orange?"Coup de sifflet final ! "+blueName+" l’emporte "+blue+" à "+orange+". Victoire méritée !":"Coup de sifflet final ! "+orangeName+" l’emporte "+orange+" à "+blue+". Quelle performance !",blue===orange?"Full time! A draw at "+blue+" all. What a battle!":blue>orange?"Full time! "+blueName+" win "+blue+" to "+orange+". A deserved victory!":"Full time! "+orangeName+" win "+orange+" to "+blue+". What a performance!");const verdict=blue>orange?"VICTOIRE !":blue<orange?"DÉFAITE":"MATCH NUL";document.querySelector("#flash").innerHTML=verdict+"<br><small>FIN DU MATCH · "+blue+" — "+orange+"</small>";document.querySelector("#flash").style.display="block";setTimeout(()=>{document.querySelector("#flash").style.display="none";document.querySelector("#menu").style.display="flex";document.querySelector("#score").style.display="none";document.querySelector("#boost").style.display="none";document.querySelector("#help").style.display="none";document.querySelector("#pauseBtn").style.display="none";document.querySelector("#pauseMenu").style.display="none";paused=false},2200)}}renderer.render(scene,camera)}
 function applySky(){
  if(!scene)return;
  const sky={night:{bg:0x050914,fog:0x050914},sunset:{bg:0x3b1837,fog:0x3b1837},day:{bg:0x73b8e8,fog:0x73b8e8}}[skyType]||{bg:0x050914,fog:0x050914};
@@ -980,6 +957,11 @@ document.querySelector("#loadNextTournamentMatch").addEventListener("click",asyn
  finally{btn.disabled=false;}
 });
 
+let audioCtx=null,soundEnabled=true;
+function audioReady(){if(!soundEnabled)return null;try{const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return null;if(!audioCtx)audioCtx=new Ctx();if(audioCtx.state==="suspended")audioCtx.resume();return audioCtx;}catch(e){return null;}}
+function tone(freq,duration,type="sine",gain=.1,when=0,slide=0){const ctx=audioReady();if(!ctx)return;const osc=ctx.createOscillator(),vol=ctx.createGain(),t=ctx.currentTime+when;osc.type=type;osc.frequency.setValueAtTime(freq,t);if(slide)osc.frequency.exponentialRampToValueAtTime(Math.max(30,freq+slide),t+duration);vol.gain.setValueAtTime(.0001,t);vol.gain.exponentialRampToValueAtTime(gain,t+.012);vol.gain.exponentialRampToValueAtTime(.0001,t+duration);osc.connect(vol);vol.connect(ctx.destination);osc.start(t);osc.stop(t+duration+.03);}
+function playSfx(kind){if(!soundEnabled)return;if(kind==="hit"){tone(190,.09,"square",.12,0,-95);tone(760,.12,"triangle",.055,.015,-420);}else if(kind==="wall"){tone(115,.1,"sawtooth",.07,0,-55);tone(480,.07,"triangle",.035,.025,-220);}else if(kind==="whistle"){tone(1450,.22,"sine",.09,0,180);tone(1780,.2,"sine",.07,.2,-160);}else if(kind==="goal"){tone(95,.42,"sawtooth",.16,0,-65);tone(520,.34,"triangle",.09,.04,620);tone(880,.3,"sine",.07,.12,180);}}
+function goalBurst(){if(!scene||!ball)return;const origin=ball.mesh.position.clone();for(let i=0;i<32;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.05,6,6),new THREE.MeshBasicMaterial({color:[0x42eaff,0xff4fe1,0xffe45c,0x7cff9b][i%4],transparent:true,opacity:1}));m.position.copy(origin);scene.add(m);const v=new THREE.Vector3((Math.random()-.5)*18,Math.random()*12,(Math.random()-.5)*18),born=performance.now();const tick=()=>{const age=(performance.now()-born)/620;if(age>=1){scene.remove(m);m.geometry.dispose();m.material.dispose();return;}m.position.addScaledVector(v,.016);v.y-=.22;m.material.opacity=1-age;requestAnimationFrame(tick);};tick();}}
 let shootout=null;
 function startTournamentShootout(){
  shootout={home:0,away:0,kick:0,homeTaken:0,awayTaken:0,history:[],busy:false};
@@ -1015,7 +997,7 @@ function chooseShootoutDirection(direction){
  setTimeout(()=>{
   clearInterval(powerTimer);powerFill.style.width="100%";
   const homeTurn=s.kick%2===0;
-  const keeper=["left","center","right"][Math.floor(Math.random()*3)];
+  const options=["left","center","right"];const keeper=diff==="hard"?(Math.random()<.72?direction:options[Math.floor(Math.random()*3)]):diff==="normal"?(Math.random()<.48?direction:options[Math.floor(Math.random()*3)]):options[Math.floor(Math.random()*3)];
   const scored=direction!==keeper;
   playShootoutAnimation(direction,keeper,scored);
   setTimeout(()=>resolveShootoutKick(s,homeTurn,scored),760);
@@ -1145,6 +1127,7 @@ document.querySelector("#start").onclick=()=>{
  blue=orange=0;document.querySelector("#b").textContent=0;document.querySelector("#o").textContent=0;document.querySelector("#menu").style.display="none";document.querySelector("#score").style.display="block";document.querySelector("#boost").style.display="block";document.querySelector("#help").style.display="block";document.querySelector("#pauseBtn").style.display="block";document.querySelector("#pauseMenu").style.display="none";paused=false;
  [...scene.children].forEach(o=>scene.remove(o));cars=[];arena();makeBall();for(let t=0;t<2;t++)for(let i=0;i<perTeam;i++)cars.push(car(t,!(t==0&&i==0),i));resetBall();running=true;matchStartVoice();refreshMobileUI()
 };
+document.querySelector("#soundToggle").addEventListener("click",()=>{soundEnabled=!soundEnabled;if(soundEnabled)audioReady();document.querySelector("#soundToggle").textContent=soundEnabled?"♪ SON":"♪ MUET";document.querySelector("#soundToggle").setAttribute("aria-pressed",String(!soundEnabled));});
 init();
 </script>
 </body>
