@@ -397,14 +397,14 @@ function car(team,ai,index){
  const modelGlow={balanced:teamGlow,speed:0xffe45c,heavy:0xff4d4d,phantom:0xc45cff,nova:0x6dff7a,rampage:0xff4b21,pulse:0x55fff2}[type]||teamGlow;
  const accent=team?new THREE.Color(modelGlow).offsetHSL(0,-.05,.04).getHex():modelGlow;
  const bodySize={balanced:[2.15,.52,3.45],speed:[2.02,.46,3.7],heavy:[2.45,.62,3.5],phantom:[1.95,.44,3.35],nova:[2.08,.48,3.65],rampage:[2.6,.66,3.55],pulse:[2.12,.5,3.6]}[type]||[2.15,.52,3.45];
- const body=new THREE.Mesh(new THREE.BoxGeometry(...bodySize),mat(teamColor));body.position.y=.72;body.castShadow=true;g.add(body);
+ const body=new THREE.Mesh(new THREE.SphereGeometry(1,32,20),new THREE.MeshStandardMaterial({color:teamColor,metalness:.48,roughness:.3}));body.scale.set(bodySize[0]*.53,bodySize[1]*.82,bodySize[2]*.53);body.position.y=.72;body.castShadow=true;g.add(body);
  // Low aerodynamic front splitter and sculpted nose, keeping the existing physics footprint.
- const nose=new THREE.Mesh(new THREE.BoxGeometry(bodySize[0]*.78,.2,.72),new THREE.MeshStandardMaterial({color:accent,metalness:.62,roughness:.24}));
- nose.position.set(0,.67,bodySize[2]*.48);nose.rotation.x=-.08;nose.castShadow=true;g.add(nose);
+ const nose=new THREE.Mesh(new THREE.SphereGeometry(1,24,16),new THREE.MeshStandardMaterial({color:accent,metalness:.62,roughness:.24}));
+ nose.scale.set(bodySize[0]*.39,.105,.42);nose.position.set(0,.68,bodySize[2]*.49);nose.rotation.x=-.08;nose.castShadow=true;g.add(nose);
  const underGlow=new THREE.Mesh(new THREE.BoxGeometry(bodySize[0]*.72,.035,bodySize[2]*.72),new THREE.MeshBasicMaterial({color:accent,transparent:true,opacity:.48}));
  underGlow.position.set(0,.43,0);g.add(underGlow);
  // Align the visible front with the car's forward direction (+Z).
- const hood=new THREE.Mesh(new THREE.BoxGeometry(bodySize[0]*.84,.22,type==='rampage'?1.18:1.05),mat(accent));hood.position.set(0,.98,1.12);hood.castShadow=true;g.add(hood);
+ const hood=new THREE.Mesh(new THREE.SphereGeometry(1,28,18),new THREE.MeshStandardMaterial({color:accent,metalness:.5,roughness:.28}));hood.scale.set(bodySize[0]*.42,.115,type==='rampage'?.59:.525);hood.position.set(0,.98,1.12);hood.castShadow=true;g.add(hood);
  // Deux nervures fines donnent du relief au capot sans changer le gabarit de collision.
  for(const x of [-bodySize[0]*.24,bodySize[0]*.24]){
   const ridge=new THREE.Mesh(new THREE.BoxGeometry(.045,.025,.78),new THREE.MeshStandardMaterial({color:accent,metalness:.55,roughness:.3,emissive:accent,emissiveIntensity:.12}));
@@ -419,8 +419,8 @@ function car(team,ai,index){
  }
  const grille=new THREE.Mesh(new THREE.BoxGeometry(bodySize[0]*.34,.16,.06),new THREE.MeshStandardMaterial({color:0x10151e,metalness:.5,roughness:.65}));grille.position.set(0,.66,frontZ);g.add(grille);
  const cabinW=type==='rampage'?1.42:type==='phantom'?1.18:1.28;
- const cabin=new THREE.Mesh(new THREE.BoxGeometry(cabinW,.5,type==='speed'||type==='nova'?1.45:1.28),new THREE.MeshStandardMaterial({color:0x101728,metalness:.85,roughness:.12}));cabin.position.set(0,1.08,.15);cabin.castShadow=true;g.add(cabin);
- const roof=new THREE.Mesh(new THREE.BoxGeometry(cabinW*.84,.08,type==='speed'||type==='nova'?1.2:1.05),new THREE.MeshBasicMaterial({color:accent}));roof.position.set(0,1.35,.15);g.add(roof);
+ const cabin=new THREE.Mesh(new THREE.SphereGeometry(1,28,18),new THREE.MeshStandardMaterial({color:0x101728,metalness:.78,roughness:.18}));cabin.scale.set(cabinW*.52,.29,type==='speed'||type==='nova'?.76:.67);cabin.position.set(0,1.08,.15);cabin.castShadow=true;g.add(cabin);
+ const roof=new THREE.Mesh(new THREE.SphereGeometry(1,20,12),new THREE.MeshBasicMaterial({color:accent}));roof.scale.set(cabinW*.43,.035,type==='speed'||type==='nova'?.59:.52);roof.position.set(0,1.35,.15);g.add(roof);
  // Glazed windshields and small hood vents add readable automotive detail without changing handling.
  const glassMat=new THREE.MeshStandardMaterial({color:0x142c43,metalness:.72,roughness:.16,emissive:0x061d32,emissiveIntensity:.55,transparent:true,opacity:.92});
  const frontGlass=new THREE.Mesh(new THREE.BoxGeometry(cabinW*.78,.27,.055),glassMat);frontGlass.position.set(0,1.19,.69);frontGlass.rotation.x=-.34;g.add(frontGlass);
@@ -579,6 +579,21 @@ function stadiumDecor(){
    glow.position.set(x,7.6,z);scene.add(glow);
   }
  }
+
+ // Transparent upper safety glazing and repeated structural pylons frame the play space.
+ const glassMat=new THREE.MeshStandardMaterial({color:0x5bcfff,metalness:.35,roughness:.16,transparent:true,opacity:.12,side:THREE.DoubleSide});
+ for(const side of [-1,1]){
+  const glass=new THREE.Mesh(new THREE.PlaneGeometry(29,2.7),glassMat);glass.position.set(side*24.62,3.05,0);glass.rotation.y=side<0?Math.PI/2:-Math.PI/2;scene.add(glass);
+  for(const z of [-14,-7,0,7,14]){
+   const pylon=new THREE.Mesh(new THREE.BoxGeometry(.22,4.8,.22),mat(side<0?0x3976a6:0x9a563b));pylon.position.set(side*24.45,2.4,z);pylon.castShadow=true;scene.add(pylon);
+   const beacon=new THREE.Mesh(new THREE.SphereGeometry(.16,12,8),new THREE.MeshBasicMaterial({color:side<0?0x35caff:0xff8b43}));beacon.position.set(side*24.45,4.9,z);scene.add(beacon);
+  }
+ }
+ // Corner light hoops add depth to the arena silhouette.
+ for(const x of [-1,1])for(const z of [-1,1]){
+  const hoop=new THREE.Mesh(new THREE.TorusGeometry(2.2,.07,8,28,Math.PI/2),new THREE.MeshBasicMaterial({color:stadiumType==="ember"?0xff854d:0x56dfff}));
+  hoop.position.set(x*22.1,2.1,z*15.1);hoop.rotation.y=(x>0?0:Math.PI)+(z>0?Math.PI/2:0);scene.add(hoop);
+ }
  // Giant in-world LED scoreboards at both ends of the arena.
  stadiumScoreTextures=[];
  for(const side of [-1,1]){
@@ -682,6 +697,8 @@ function makeBall(){
   const seam=new THREE.Mesh(new THREE.TorusGeometry(radius*1.003,.012,5,64),seamMat);
   seam.rotation.x=tilt;group.add(seam);
  }
+ const equator=new THREE.Mesh(new THREE.TorusGeometry(radius*1.006,.009,5,64),new THREE.MeshBasicMaterial({color:0x4ccfff,transparent:true,opacity:.22}));equator.rotation.y=Math.PI/2;group.add(equator);
+ const core=new THREE.Mesh(new THREE.SphereGeometry(radius*.94,24,18),new THREE.MeshBasicMaterial({color:0x8feaff,transparent:true,opacity:.035,side:THREE.BackSide}));group.add(core);
  const glow=new THREE.PointLight(0x9defff,1.15,5);glow.position.y=.2;group.add(glow);
  group.position.set(0,radius,0);scene.add(group);ball={mesh:group,vel:new THREE.Vector3(),radius};
 }
