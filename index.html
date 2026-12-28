@@ -49,6 +49,22 @@ button:hover{background:#4387ff}
 #hallPanel button{margin-top:12px}
 @media(max-width:420px){.hall-stats{grid-template-columns:1fr 1fr}.hall-stat:last-child{grid-column:span 2}}
 
+
+.shootout-scene{height:190px;position:relative;overflow:hidden;margin:12px 0 8px;border:1px solid #365b8e;border-radius:12px;background:linear-gradient(180deg,#102747 0%,#0d1c32 55%,#123b36 56%,#0b2928 100%);perspective:500px}
+.shootout-scene:after{content:"";position:absolute;left:12%;right:12%;bottom:10px;height:1px;background:#65eaff88;box-shadow:0 0 12px #65eaff}
+.shootout-goal{position:absolute;left:18%;right:18%;top:12px;height:95px;border:5px solid #d9f6ff;border-bottom:0;border-radius:5px 5px 0 0;box-shadow:0 0 12px #50dfff, inset 0 0 16px #42caff44}
+.shootout-goal:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 17px,#8feaff44 18px 19px),repeating-linear-gradient(0deg,transparent 0 17px,#8feaff44 18px 19px)}
+.shootout-keeper{position:absolute;z-index:2;left:50%;top:64px;transform:translateX(-50%);font-size:48px;filter:drop-shadow(0 0 9px #63dfff);transition:transform .48s cubic-bezier(.2,.8,.2,1),left .48s cubic-bezier(.2,.8,.2,1)}
+.shootout-ball{position:absolute;z-index:3;left:50%;bottom:12px;transform:translateX(-50%);font-size:27px;filter:drop-shadow(0 0 7px #6deaff);transition:left .62s cubic-bezier(.15,.72,.2,1),top .62s cubic-bezier(.15,.72,.2,1),transform .62s ease,filter .25s}
+.shootout-ball.flying{top:42px;bottom:auto;transform:translateX(-50%) scale(.65) rotate(620deg);filter:drop-shadow(0 0 12px #7ffaff) drop-shadow(0 0 18px #39baff)}
+.shootout-ball.flying:after{content:"";position:absolute;width:45px;height:7px;right:15px;top:13px;border-radius:50%;background:linear-gradient(90deg,transparent,#6dfaffaa);filter:blur(4px);transform:rotate(-18deg)}
+.shootout-impact{position:absolute;z-index:4;left:50%;top:48px;transform:translate(-50%,-50%) scale(.2);opacity:0;font-size:32px;font-weight:1000;color:#fff;text-shadow:0 0 8px #fff,0 0 24px #27eaff;pointer-events:none}
+.shootout-impact.show{animation:impactPop .65s ease-out}
+@keyframes impactPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.25)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.8)}}
+.shootout-power{height:10px;border:1px solid #45638d;border-radius:9px;overflow:hidden;background:#071326;margin:8px 0 4px}.shootout-power>div{height:100%;width:0;background:linear-gradient(90deg,#36e5ff,#fff36d,#ff7b49);box-shadow:0 0 12px #38eaff}
+#shootoutPanel.shake{animation:shootoutShake .32s linear}@keyframes shootoutShake{0%,100%{transform:translate(0,0)}20%{transform:translate(-5px,2px)}40%{transform:translate(5px,-2px)}60%{transform:translate(-3px,-1px)}80%{transform:translate(3px,1px)}}
+.shootoutChoice:disabled{opacity:.5}
+
 </style>
 </head>
 <body>
@@ -101,7 +117,7 @@ button:hover{background:#4387ff}
 <div id="score" class="ui" style="display:none"><span id="b">0</span> — <span id="o">0</span><div id="timer">5:00</div></div><button id="pauseBtn" style="display:none" aria-label="Mettre le match en pause">Ⅱ PAUSE</button><div id="pauseMenu"><div class="pause-panel"><h2>PAUSE</h2><p>Le match est suspendu.</p><button id="resumeBtn">REPRENDRE</button><button id="menuBtn">RETOUR AU MENU</button></div></div>
 <div id="boost" class="ui"><div id="fill"></div></div>
 <div id="help" class="ui">ZQSD / WASD : conduire · ESPACE : boost · SHIFT : saut/double saut · C : caméra ballon · R : reset</div><div id="mobileControls"><div id="touchDrive" class="touch-cluster"><button class="touch-btn" data-key="a">◀</button><div style="display:flex;flex-direction:column;gap:8px"><button class="touch-btn" data-key="w">▲</button><button class="touch-btn" data-key="s">▼</button></div><button class="touch-btn" data-key="d">▶</button></div><div id="touchActions" class="touch-cluster"><button class="touch-btn action" data-action="boost">BOOST</button><button class="touch-btn action" data-action="jump">SAUT</button><button class="touch-btn action" data-action="camera">CAM</button><button class="touch-btn action" data-action="pause">PAUSE</button><button class="touch-btn action" data-action="reset">RESET</button></div></div><div id="landscapeNotice"><div class="inner"><div class="rotate">📱 ↻</div>Tourne ton téléphone en mode paysage pour jouer à NEON CARBALL.</div></div>
-<div id="shootoutPanel" style="display:none;position:fixed;z-index:60;inset:0;background:rgba(3,7,18,.94);align-items:center;justify-content:center;padding:18px"><div style="width:min(440px,100%);background:#101d34;border:1px solid #4776b8;border-radius:16px;padding:22px;text-align:center;box-shadow:0 15px 50px #000a"><h2 style="margin:0 0 8px;color:#8bd4ff">SÉANCE DE TIRS AU BUT</h2><p id="shootoutInfo">Choisis la direction de ton tir.</p><div id="shootoutScore" style="font-size:24px;font-weight:900;margin:14px">0 — 0</div><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="shootoutChoice" data-shot="left">GAUCHE</button><button class="shootoutChoice" data-shot="center">CENTRE</button><button class="shootoutChoice" data-shot="right">DROITE</button></div><p id="shootoutFeedback" style="min-height:24px;color:#b8c8ef"></p></div></div>
+<div id="shootoutPanel" style="display:none;position:fixed;z-index:60;inset:0;background:rgba(3,7,18,.94);align-items:center;justify-content:center;padding:18px"><div style="width:min(440px,100%);background:#101d34;border:1px solid #4776b8;border-radius:16px;padding:22px;text-align:center;box-shadow:0 15px 50px #000a"><h2 style="margin:0 0 8px;color:#8bd4ff">SÉANCE DE TIRS AU BUT</h2><p id="shootoutInfo">Choisis la direction de ton tir.</p><div id="shootoutScore" style="font-size:24px;font-weight:900;margin:14px">0 — 0</div><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="shootoutChoice" data-shot="left">GAUCHE</button><button class="shootoutChoice" data-shot="center">CENTRE</button><button class="shootoutChoice" data-shot="right">DROITE</button></div><div id="shootoutScene" class="shootout-scene"><div class="shootout-goal"></div><div id="shootoutKeeper" class="shootout-keeper">🧤</div><div id="shootoutBall" class="shootout-ball">⚽</div><div id="shootoutImpact" class="shootout-impact"></div></div><div class="shootout-power"><div id="shootoutPowerFill"></div></div><small id="shootoutPowerLabel" style="color:#9eb4df">PUISSANCE · PRÊT</small><p id="shootoutFeedback" style="min-height:30px;color:#b8c8ef;font-weight:900"></p></div></div>
 
 <div id="hallPanel"><div class="hall-card"><h2>🏆 PALMARÈS NEON CARBALL</h2><div class="hall-stats"><div class="hall-stat"><strong id="hallWins">0</strong><small>Tournois gagnés</small></div><div class="hall-stat"><strong id="hallBest">0</strong><small>Meilleur score</small></div><div class="hall-stat"><strong id="hallPlayed">0</strong><small>Matchs enregistrés</small></div></div><h3 style="margin:18px 0 8px">Derniers matchs</h3><div id="hallMatches"></div><button id="closeHall" type="button" style="background:#34466b">FERMER</button><button id="clearHall" type="button" style="background:#713b4b">EFFACER L’HISTORIQUE LOCAL</button><p style="font-size:11px;color:#91a8db;line-height:1.4">Données conservées dans le stockage local de ce navigateur. Elles ne sont pas synchronisées entre appareils.</p></div></div>
 
@@ -961,10 +977,24 @@ document.querySelector("#loadNextTournamentMatch").addEventListener("click",asyn
 
 let shootout=null;
 function startTournamentShootout(){
- shootout={home:0,away:0,kick:0,homeTaken:0,awayTaken:0,history:[]};
+ shootout={home:0,away:0,kick:0,homeTaken:0,awayTaken:0,history:[],busy:false};
  const panel=document.querySelector("#shootoutPanel");panel.style.display="flex";
  document.querySelector("#shootoutFeedback").textContent="";
- updateShootoutUI();
+ resetShootoutScene();updateShootoutUI();
+}
+function resetShootoutScene(){
+ const ballEl=document.querySelector("#shootoutBall"),keeperEl=document.querySelector("#shootoutKeeper"),impact=document.querySelector("#shootoutImpact");
+ ballEl.classList.remove("flying");ballEl.style.left="50%";ballEl.style.top="";ballEl.style.bottom="12px";
+ keeperEl.style.left="50%";keeperEl.style.transform="translateX(-50%) rotate(0deg)";
+ impact.classList.remove("show");document.querySelector("#shootoutPowerFill").style.width="0%";document.querySelector("#shootoutPowerLabel").textContent="PUISSANCE · PRÊT";
+}
+function playShootoutAnimation(direction,keeper,scored){
+ const panel=document.querySelector("#shootoutPanel"),ballEl=document.querySelector("#shootoutBall"),keeperEl=document.querySelector("#shootoutKeeper"),impact=document.querySelector("#shootoutImpact");
+ const target={left:"30%",center:"50%",right:"70%"}[direction];
+ const dive={left:["30%","translateX(-50%) rotate(-68deg)"],center:["50%","translateX(-50%) rotate(12deg) scale(1.12)"],right:["70%","translateX(-50%) rotate(68deg)"]}[keeper];
+ keeperEl.style.left=dive[0];keeperEl.style.transform=dive[1];
+ ballEl.classList.add("flying");ballEl.style.left=target;ballEl.style.top="42px";ballEl.style.bottom="auto";
+ setTimeout(()=>{impact.textContent=scored?"BUT !":"ARRÊT !";impact.style.color=scored?"#8dffbd":"#ff9b9b";impact.classList.remove("show");void impact.offsetWidth;impact.classList.add("show");panel.classList.remove("shake");void panel.offsetWidth;panel.classList.add("shake");},620);
 }
 function updateShootoutUI(){
  const s=shootout;if(!s)return;
@@ -973,10 +1003,20 @@ function updateShootoutUI(){
  document.querySelector("#shootoutInfo").textContent=(homeTurn?document.querySelector("#blueTeamName").value:document.querySelector("#orangeTeamName").value)+" tire · tentative "+(Math.floor(s.kick/2)+1);
 }
 function chooseShootoutDirection(direction){
- const s=shootout;if(!s)return;
- const homeTurn=s.kick%2===0;
- const keeper=["left","center","right"][Math.floor(Math.random()*3)];
- const scored=direction!==keeper;
+ const s=shootout;if(!s||s.busy)return;s.busy=true;
+ document.querySelectorAll(".shootoutChoice").forEach(b=>b.disabled=true);
+ const powerFill=document.querySelector("#shootoutPowerFill"),powerLabel=document.querySelector("#shootoutPowerLabel");
+ let charge=0;const powerTimer=setInterval(()=>{charge=Math.min(100,charge+10);powerFill.style.width=charge+"%";powerLabel.textContent="PUISSANCE · "+charge+"%";if(charge>=100)clearInterval(powerTimer);},35);
+ setTimeout(()=>{
+  clearInterval(powerTimer);powerFill.style.width="100%";
+  const homeTurn=s.kick%2===0;
+  const keeper=["left","center","right"][Math.floor(Math.random()*3)];
+  const scored=direction!==keeper;
+  playShootoutAnimation(direction,keeper,scored);
+  setTimeout(()=>resolveShootoutKick(s,homeTurn,scored),760);
+ },420);
+}
+function resolveShootoutKick(s,homeTurn,scored){
  if(homeTurn){s.homeTaken++;if(scored)s.home++;}else{s.awayTaken++;if(scored)s.away++;}
  document.querySelector("#shootoutFeedback").textContent=scored?"BUT ! Le gardien plonge du mauvais côté.":"ARRÊT ! Le gardien a choisi le bon côté.";
  s.history.push({homeTurn,scored});
@@ -993,7 +1033,7 @@ function chooseShootoutDirection(direction){
   setTimeout(()=>{document.querySelector("#shootoutPanel").style.display="none";document.querySelectorAll(".shootoutChoice").forEach(b=>b.disabled=false);shootout=null;document.querySelector("#menu").style.display="flex";},2600);
   return;
  }
- updateShootoutUI();
+ updateShootoutUI();resetShootoutScene();s.busy=false;document.querySelectorAll(".shootoutChoice").forEach(b=>b.disabled=false);
 }
 document.querySelectorAll(".shootoutChoice").forEach(b=>b.addEventListener("click",()=>chooseShootoutDirection(b.dataset.shot)));
 async function persistTournamentResult(homeScore,awayScore,shootoutWinnerId=null){
